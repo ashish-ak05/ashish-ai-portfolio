@@ -24,6 +24,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { EditorialSectionHeader } from "./EditorialSectionHeader";
 import { MotionSection } from "./MotionSection";
 import { GithubIcon, LinkedinIcon } from "./SocialIcons";
 
@@ -45,50 +46,40 @@ export function LeadershipAndContact() {
     <>
       <MotionSection
         id="leadership"
-        className="border-b border-border py-16 sm:py-20"
+        className="scroll-mt-24 border-b border-border py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-xs tracking-widest text-cyan-600 uppercase dark:text-cyan-400">
-                {"05 // Leadership & Academic Foundation"}
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                Leadership Impact &amp; Education
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-muted-foreground">
-              Leading 200+ NSS volunteers, orchestrating BVEST &amp; Alumni Meet
-              at BVPCSI, managing Rajasthan&apos;s contingent at NYF 2025, and
-              completing B.Tech CSE at BVCOE New Delhi.
-            </p>
-          </div>
+          <EditorialSectionHeader
+            indexLabel="04 / Leadership & Education"
+            title="Leadership & Education"
+            description="Student leadership with NSS BVCOE and BVPCSI, NYF 2025 coordination, and academic background."
+          />
 
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Leadership & Impact Timeline */}
-            <div className="space-y-4 lg:col-span-7">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
               <div className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                 Leadership &amp; Impact Timeline
               </div>
 
-              <div className="relative space-y-5 pl-6 before:absolute before:top-2 before:bottom-2 before:left-[9px] before:w-px before:bg-gradient-to-b before:from-emerald-500 before:via-cyan-500 before:to-border">
+              <div className="relative space-y-5 pl-6 before:absolute before:top-2 before:bottom-2 before:left-[9px] before:w-px before:bg-border">
                 {leadership.map((item, idx) => (
                   <div key={item.id} className="relative">
                     <span
                       aria-hidden="true"
                       className={`absolute top-5 -left-6 flex size-5 items-center justify-center rounded-full border font-mono text-[9px] ${
                         idx === 0
-                          ? "border-emerald-500 bg-background text-emerald-600 shadow-[0_0_12px_rgba(16,185,129,0.4)] dark:text-emerald-400"
-                          : "border-cyan-500/70 bg-background text-cyan-600 dark:text-cyan-400"
+                          ? "border-primary bg-background text-primary"
+                          : "border-border bg-background text-muted-foreground"
                       }`}
                     >
                       {idx + 1}
                     </span>
 
-                    <Card className="border border-border bg-card/80 backdrop-blur-md ring-0 transition-colors hover:border-emerald-500/35">
-                      <CardHeader className="border-b border-border/70 pb-3.5">
+                    <Card className="border border-border bg-card ring-0 transition-colors hover:border-primary/40">
+                      <CardHeader className="border-b border-border pb-3.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-primary">
                             <Award className="size-3.5" />
                             {item.scope}
                           </span>
@@ -97,10 +88,10 @@ export function LeadershipAndContact() {
                           </span>
                         </div>
                         <CardTitle className="pt-1 text-lg text-foreground">
-                          {item.title}
+                          <h3>{item.title}</h3>
                         </CardTitle>
                         <CardDescription className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                          <Users className="size-3.5 text-cyan-600 dark:text-cyan-400" />
+                          <Users className="size-3.5 text-primary" />
                           {item.organization}
                         </CardDescription>
                       </CardHeader>
@@ -112,7 +103,7 @@ export function LeadershipAndContact() {
                               key={highlight}
                               className="flex items-start gap-2.5 text-xs leading-relaxed sm:text-sm"
                             >
-                              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-cyan-500" />
+                              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                               <span>{highlight}</span>
                             </li>
                           ))}
@@ -123,7 +114,7 @@ export function LeadershipAndContact() {
                             <Badge
                               key={metric}
                               variant="secondary"
-                              className="border border-emerald-500/25 bg-emerald-500/10 font-mono text-[10px] text-emerald-700 dark:text-emerald-300"
+                              className="border border-border bg-muted/60 font-mono text-[10px] text-foreground"
                             >
                               {metric}
                             </Badge>
@@ -137,7 +128,7 @@ export function LeadershipAndContact() {
             </div>
 
             {/* Academic Foundation */}
-            <div id="education" className="scroll-mt-24 space-y-4 lg:col-span-5">
+            <div id="education" className="min-w-0 scroll-mt-24 space-y-4 lg:col-span-5">
               <div className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                 Academic Foundation
               </div>
@@ -146,25 +137,25 @@ export function LeadershipAndContact() {
                 {personal.education.map((edu, idx) => (
                   <Card
                     key={edu.id}
-                    className="border border-border bg-card/80 backdrop-blur-md ring-0 transition-colors hover:border-cyan-500/40"
+                    className="border border-border bg-card ring-0 transition-colors hover:border-primary/40"
                   >
-                    <CardHeader className="border-b border-border/70 pb-3.5">
+                    <CardHeader className="border-b border-border pb-3.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-600 dark:text-cyan-400">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-primary">
                           <GraduationCap className="size-4" />
                           {edu.period}
                         </span>
                         {edu.boardOrUniversity && (
                           <Badge
                             variant="outline"
-                            className="border-border bg-muted/50 font-mono text-[10px] text-foreground/85"
+                            className="border-border bg-muted/50 font-mono text-[10px] text-foreground"
                           >
                             {edu.boardOrUniversity}
                           </Badge>
                         )}
                       </div>
                       <CardTitle className="pt-1 text-base text-foreground sm:text-lg">
-                        {edu.degree}
+                        <h3>{edu.degree}</h3>
                       </CardTitle>
                     </CardHeader>
 
@@ -187,26 +178,26 @@ export function LeadershipAndContact() {
       </MotionSection>
 
       {/* Interactive Contact Terminal Footer */}
-      <footer id="contact" className="scroll-mt-24 bg-muted/25 py-14 sm:py-16">
+      <footer id="contact" className="scroll-mt-24 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="overflow-hidden rounded-xl border border-border bg-card/80 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-emerald-950/15">
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
             {/* Terminal Title Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/50 px-4 py-3 sm:px-6">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-zinc-400/60 dark:bg-zinc-700" />
-                  <span className="size-2.5 rounded-full bg-zinc-400/60 dark:bg-zinc-700" />
-                  <span className="size-2.5 rounded-full bg-zinc-400/60 dark:bg-zinc-700" />
+                  <span className="size-2.5 rounded-full bg-border" />
+                  <span className="size-2.5 rounded-full bg-border" />
+                  <span className="size-2.5 rounded-full bg-border" />
                 </div>
                 <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-                  <Terminal className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <Terminal className="size-3.5 text-primary" />
                   <span>{"ashish@bvcoe:~/portfolio$ contact --verify"}</span>
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
-                <span className="status-dot-emerald inline-block size-1.5 rounded-full" />
-                Ready for SWE &amp; AI Systems Roles
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-primary">
+                <span className="inline-block size-1.5 rounded-full bg-primary" />
+                Open to Software Developer Roles
               </span>
             </div>
 
@@ -214,11 +205,11 @@ export function LeadershipAndContact() {
             <div className="p-6 sm:p-8">
               <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                 <div className="space-y-2.5">
-                  <p className="font-mono text-xs tracking-widest text-cyan-600 uppercase dark:text-cyan-400">
-                    {"06 // Contact Terminal"}
+                  <p className="font-mono text-xs tracking-widest text-primary uppercase">
+                    {"06 // Contact"}
                   </p>
                   <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                    Let&apos;s Build Resilient Full-Stack &amp; AI Systems
+                    Get in Touch
                   </h2>
                   <p className="max-w-xl text-sm text-muted-foreground">
                     {personal.name} • {personal.role} • {personal.location}
@@ -229,7 +220,7 @@ export function LeadershipAndContact() {
                   <Button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="bg-emerald-600 font-mono text-xs font-medium text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                    className="bg-primary font-mono text-xs font-medium text-primary-foreground hover:bg-primary/90"
                   >
                     {copiedEmail ? (
                       <>
@@ -247,17 +238,17 @@ export function LeadershipAndContact() {
                   <Button
                     nativeButton={false}
                     variant="outline"
-                    className="border-border bg-background font-mono text-xs text-foreground hover:border-cyan-500/40 hover:bg-muted"
+                    className="max-w-full border-border bg-background font-mono text-xs text-foreground hover:border-primary/40 hover:bg-muted"
                     render={<a href={`mailto:${personal.contact.email}`} />}
                   >
-                    <Mail className="size-3.5 text-cyan-600 dark:text-cyan-400" />
-                    {personal.contact.email}
+                    <Mail className="size-3.5 shrink-0 text-primary" />
+                    <span className="truncate">{personal.contact.email}</span>
                   </Button>
 
                   <Button
                     nativeButton={false}
                     variant="outline"
-                    className="border-emerald-500/40 bg-emerald-500/10 font-mono text-xs text-emerald-700 hover:bg-emerald-500/20 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
+                    className="border-border bg-background font-mono text-xs text-foreground hover:border-primary/40 hover:bg-muted"
                     render={
                       <a
                         href={personal.contact.resumePath}
@@ -265,7 +256,7 @@ export function LeadershipAndContact() {
                       />
                     }
                   >
-                    <Download className="size-3.5" />
+                    <Download className="size-3.5 text-primary" />
                     Download Resume
                   </Button>
                 </div>
@@ -277,7 +268,7 @@ export function LeadershipAndContact() {
                     nativeButton={false}
                     variant="outline"
                     size="sm"
-                    className="border-border bg-background font-mono text-xs text-foreground/90 hover:bg-muted"
+                    className="border-border bg-background font-mono text-xs text-foreground hover:bg-muted"
                     render={
                       <a
                         href={personal.contact.github}
@@ -295,7 +286,7 @@ export function LeadershipAndContact() {
                     nativeButton={false}
                     variant="outline"
                     size="sm"
-                    className="border-border bg-background font-mono text-xs text-foreground/90 hover:bg-muted"
+                    className="border-border bg-background font-mono text-xs text-foreground hover:bg-muted"
                     render={
                       <a
                         href={personal.contact.linkedin}
@@ -304,7 +295,7 @@ export function LeadershipAndContact() {
                       />
                     }
                   >
-                    <LinkedinIcon className="size-3.5 text-cyan-600 dark:text-cyan-400" />
+                    <LinkedinIcon className="size-3.5 text-primary" />
                     linkedin.com/in/ashish-ak05/
                     <ExternalLink className="size-3 text-muted-foreground" />
                   </Button>
@@ -320,13 +311,13 @@ export function LeadershipAndContact() {
                       />
                     }
                   >
-                    <Phone className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <Phone className="size-3.5 text-primary" />
                     {personal.contact.phone}
                   </Button>
                 </div>
 
                 <div className="font-mono text-[11px] text-muted-foreground">
-                  Single Source of Truth:{" "}
+                  Source:{" "}
                   <span className="text-foreground">src/data/portfolio.ts</span>
                 </div>
               </div>

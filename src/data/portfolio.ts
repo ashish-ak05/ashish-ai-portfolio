@@ -22,6 +22,7 @@ export interface PersonalInfo {
   aboutSummary: string;
   profileImagePath: string;
   location: string;
+  currentFocus: string;
   availability: string;
   education: EducationItem[];
   contact: ContactLinks;
@@ -46,7 +47,6 @@ export interface ArchitectureNode {
   layer: "client" | "edge" | "orchestration" | "data" | "ai";
   tech: string;
   protocolBadge?: string;
-  latencyBadge?: string;
   detail: string;
 }
 
@@ -56,7 +56,7 @@ export interface ArchitectureFlow {
   from: string;
   to: string;
   protocol: string;
-  latency?: string;
+  transportTag?: string;
   description: string;
 }
 
@@ -97,7 +97,9 @@ export interface FeaturedSystem {
   classification: string;
   tagline: string;
   summary: string;
-  githubUrl: string;
+  imageUrl?: string;
+  repoUrl: string;
+  liveUrl?: string;
   stack: string[];
   pipelineHighlights: string[];
   previewMetrics: SystemPreviewMetric[];
@@ -132,10 +134,28 @@ export interface LeadershipItem {
   metrics: string[];
 }
 
+export interface EngineeringNote {
+  id: string;
+  logNumber: string;
+  systemTag: string;
+  title: string;
+  problem: string;
+  rootCause: string;
+  fix: string;
+  outcome: string;
+  codeSnippet: {
+    filename: string;
+    language: "typescript" | "javascript";
+    code: string;
+  };
+  relatedAnchorId: string;
+}
+
 export interface PortfolioData {
   personal: PersonalInfo;
   experience: ExperienceItem[];
   featuredSystems: FeaturedSystem[];
+  engineeringNotes: EngineeringNote[];
   skills: SkillGroup[];
   leadership: LeadershipItem[];
 }
@@ -152,14 +172,15 @@ export interface PortfolioRAGChunk {
 export const PORTFOLIO_DATA: PortfolioData = {
   personal: {
     name: "Ashish Kumar",
-    role: "Full-Stack Software Engineer & AI Systems Builder",
+    role: "Software Developer | Full-Stack Development & AI Applications",
     tagline:
-      "Designing real-time full-stack architectures, decoupled LLM orchestration pipelines, and resilient web systems.",
+      "I build full-stack web applications and practical AI tools using Next.js, React, Node.js, Convex, and MongoDB.",
     aboutSummary:
-      "I'm Ashish Kumar, a Computer Science Engineering graduate from Bharati Vidyapeeth's College of Engineering (GGSIPU), New Delhi, passionate about architecting resilient full-stack applications and AI-driven workflows. During my internship at DRDO's Solid State Physics Laboratory (SSPL), I designed and built an end-to-end AI Mock Interview Platform integrating Next.js, Convex, n8n, and Gemini AI. Beyond system design and DSA in Java/C++, I've led 200+ volunteers as NSS Head Boy and managed large-scale technical events—bringing both engineering rigor and ownership to every product I ship.",
+      "I completed my B.Tech in Computer Science Engineering from Bharati Vidyapeeth's College of Engineering (GGSIPU), New Delhi in May 2026. I focus on building practical full-stack web applications, clean database schemas, and reliable AI workflows—alongside revising Data Structures & Algorithms, Distributed Systems, and core CS subjects for GATE 2027. I'm looking for Software Developer roles where I can contribute to backend APIs, data modeling, and product engineering.",
     profileImagePath: "/ashish-profile.jpg",
     location: "New Delhi, India",
-    availability: "B.Tech CSE '26 • Open to Full-Stack & AI Systems Roles",
+    currentFocus: "GATE 2027 CS & Distributed Systems",
+    availability: "B.Tech CSE '26 Graduate • Open to Software Developer Roles",
     education: [
       {
         id: "edu-bvcoe",
@@ -196,11 +217,11 @@ export const PORTFOLIO_DATA: PortfolioData = {
       period: "Jan 2026 – Apr 2026",
       location: "New Delhi",
       summary:
-        "Engineered backend and AI evaluation workflows for an interactive mock interview system, demonstrating end-to-end architecture to DRDO scientists.",
+        "Built the backend services, user authentication, and AI evaluation workflows for a mock interview prototype, and presented the working system to DRDO scientists.",
       highlights: [
-        "Engineered backend architecture with Next.js, Clerk, and Convex for auth and interview session tracking.",
-        "Designed Convex schemas and ImageKit pipelines for persistent resume storage.",
-        "Presented the end-to-end AI evaluation architecture to DRDO scientists.",
+        "Built authentication and interview session tracking using Next.js, Clerk, and Convex.",
+        "Designed Convex database tables and integrated ImageKit for persistent resume PDF storage.",
+        "Presented the end-to-end AI interview evaluation workflow to DRDO scientists.",
       ],
       stack: ["Next.js", "TypeScript", "Clerk", "Convex", "ImageKit", "n8n", "Gemini AI"],
       relatedSystemId: "system-mock-interview",
@@ -213,12 +234,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
       period: "Jun 2024 – Jul 2024",
       location: "New Delhi",
       summary:
-        "Delivered responsive frontend interfaces and collaborated inside agile UI/UX review cycles.",
+        "Worked on responsive web pages and UI components while collaborating in regular team reviews.",
       highlights: [
-        "Refined responsive UI components using HTML, CSS, and JavaScript.",
-        "Collaborated in agile engineering workflows and UI/UX code reviews.",
+        "Updated and fixed responsive UI components using HTML, CSS, and JavaScript.",
+        "Participated in agile sprint tasks and UI/UX code reviews with the engineering team.",
       ],
-      stack: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+      stack: ["HTML", "CSS", "JavaScript"],
     },
   ],
 
@@ -228,12 +249,14 @@ export const PORTFOLIO_DATA: PortfolioData = {
       anchorId: "system-mock-interview",
       slug: "ai-mock-interview-platform",
       title: "AI-Powered Mock Interview Platform",
-      classification: "Flagship / DRDO Prototype",
+      classification: "DRDO Internship Prototype",
       tagline:
-        "Event-driven AI interview engine combining real-time Convex sync, n8n async Gemini orchestration, and live voice capture.",
+        "Lets candidates upload a resume and job description, answer tailored technical questions by voice, and receive structured AI feedback.",
       summary:
-        "Architected a full-stack interview preparation and evaluation platform featuring resume/JD parsing, decoupled n8n + Gemini AI question generation and grading, real-time Web Speech API voice-to-text capture, and an interactive analytics dashboard.",
-      githubUrl: "https://github.com/ashish-ak05",
+        "Candidates upload their resume and target job description, take a voice-based mock interview in the browser, and track scores and feedback on a dashboard. Under the hood, Next.js and Clerk manage auth, ImageKit stores resume files, n8n runs async Gemini AI prompts for question generation and grading, Web Speech API captures spoken answers, and Convex syncs live state to the UI.",
+      imageUrl: "/projects/mock-interview.png",
+      repoUrl: "https://github.com/ashish-ak05",
+      liveUrl: "",
       stack: [
         "Next.js",
         "TypeScript",
@@ -245,40 +268,40 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "Web Speech API",
       ],
       pipelineHighlights: [
-        "Resume & Job Description parsing pipeline backed by ImageKit persistent storage",
-        "n8n webhook decoupling for asynchronous Gemini AI question generation & structured grading",
-        "Web Speech API real-time voice-to-text transcript capture during live sessions",
-        "Interactive analytics dashboard with live Convex query subscriptions",
+        "Parses uploaded candidate resumes (stored in ImageKit) alongside target job descriptions",
+        "Generates custom interview questions and grades transcripts asynchronously via n8n + Gemini AI",
+        "Captures spoken candidate answers directly in the browser using the Web Speech API",
+        "Updates session progress and evaluation analytics automatically through Convex subscriptions",
       ],
       previewMetrics: [
-        { label: "Sync Model", value: "Convex Reactive", accent: "emerald" },
-        { label: "AI Orchestration", value: "n8n + Gemini", accent: "cyan" },
-        { label: "Voice Capture", value: "Web Speech API", accent: "neutral" },
-        { label: "Auth & Media", value: "Clerk + ImageKit", accent: "neutral" },
+        { label: "Data Sync", value: "Convex Subscriptions", accent: "emerald" },
+        { label: "Async Jobs", value: "n8n + Gemini AI", accent: "cyan" },
+        { label: "Voice Input", value: "Web Speech API", accent: "neutral" },
+        { label: "Auth & Files", value: "Clerk + ImageKit", accent: "neutral" },
       ],
       previewSteps: [
         {
           step: "01",
-          title: "Ingest & Authenticate",
+          title: "Upload Resume & Authenticate",
           detail:
-            "Clerk verifies candidate identity; resume PDF is persisted via ImageKit and parsed against target JD metadata.",
+            "Clerk verifies the candidate session, ImageKit stores the resume PDF, and the job description is saved to Convex.",
         },
         {
           step: "02",
-          title: "Async Question Synthesis",
+          title: "Generate Questions via n8n",
           detail:
-            "Next.js dispatches a webhook to n8n, which runs Gemini AI prompt workflows and writes tailored questions into Convex.",
+            "Next.js triggers an async n8n webhook that calls Gemini AI, validates the JSON question list, and writes it to Convex.",
         },
         {
           step: "03",
-          title: "Voice Capture & Grading",
+          title: "Voice Capture & Feedback",
           detail:
-            "Browser Web Speech API streams live transcripts per turn; n8n scores responses via Gemini AI and updates evaluations in real time.",
+            "The browser Web Speech API records spoken answers as text; n8n runs Gemini AI grading and pushes scores back through Convex.",
         },
       ],
       architecture: {
         overview:
-          "Decouples heavy LLM inference from Next.js request lifecycles using n8n webhooks while keeping the UI instantly reactive through Convex WebSocket subscriptions.",
+          "Separates long-running Gemini AI calls from Next.js API routes using async n8n webhooks, while Convex subscriptions keep the interview screen and analytics dashboard updated without manual polling.",
         nodes: [
           {
             id: "client",
@@ -286,49 +309,44 @@ export const PORTFOLIO_DATA: PortfolioData = {
             layer: "client",
             tech: "Next.js, TypeScript, Web Speech API",
             protocolBadge: "Browser Audio Stream",
-            latencyBadge: "< 30ms local STT",
             detail:
-              "Captures candidate audio transcripts in real time via Web Speech API and subscribes to reactive Convex queries without manual polling.",
+              "Renders the interview flow, transcribes candidate speech in the browser, and listens to live Convex queries.",
           },
           {
             id: "auth-media",
             label: "Auth & Media (Clerk + ImageKit)",
             layer: "edge",
             tech: "Clerk + ImageKit",
-            protocolBadge: "JWT / CDN Upload",
-            latencyBadge: "~90ms edge auth",
+            protocolBadge: "JWT Session Auth",
             detail:
-              "Handles authenticated session boundaries via Clerk and persistent resume PDF storage with CDN-backed ImageKit URLs.",
+              "Handles user sign-in via Clerk and stores uploaded resume PDFs on ImageKit with persistent URLs.",
           },
           {
             id: "n8n",
-            label: "Orchestration (n8n Webhook + Retry)",
+            label: "Workflow Runner (n8n Webhooks)",
             layer: "orchestration",
             tech: "n8n Webhooks & Retries",
-            protocolBadge: "HTTPS Async Webhook",
-            latencyBadge: "Non-blocking ACK",
+            protocolBadge: "Async Webhook",
             detail:
-              "Receives async triggers for question generation and answer grading, isolating LLM latency and retry logic outside Next.js.",
+              "Runs Gemini AI prompt workflows outside Next.js serverless routes and retries failed requests safely.",
           },
           {
             id: "gemini",
-            label: "LLM (Gemini 2.5 Flash)",
+            label: "LLM Engine (Gemini AI)",
             layer: "ai",
             tech: "Gemini AI",
-            protocolBadge: "Structured JSON Prompt",
-            latencyBadge: "~1.2s–2.4s async",
+            protocolBadge: "JSON Validation",
             detail:
-              "Parses resume/JD context, generates role-specific questions, and produces rubric-aligned scores and feedback.",
+              "Creates tailored interview questions from resume/JD context and scores candidate transcripts against a rubric.",
           },
           {
             id: "convex",
-            label: "Reactive DB (Convex)",
+            label: "Database (Convex)",
             layer: "data",
             tech: "Convex Tables & Mutations",
-            protocolBadge: "WebSocket Sync",
-            latencyBadge: "< 50ms live push",
+            protocolBadge: "Real-Time Subscription",
             detail:
-              "Stores interviews, sessions, and AI evaluations; pushes real-time deltas directly to connected client analytics views.",
+              "Stores interviews, transcripts, and evaluations, automatically updating subscribed UI views when records change.",
           },
         ],
         flows: [
@@ -337,45 +355,45 @@ export const PORTFOLIO_DATA: PortfolioData = {
             toNodeId: "auth-media",
             from: "Client (Next.js + Web Speech)",
             to: "Auth & Media (Clerk + ImageKit)",
-            protocol: "Browser Audio Stream / JWT",
-            latency: "~90ms",
-            description: "Authenticates candidate session and uploads resume PDF to ImageKit.",
+            protocol: "JWT Session Auth",
+            transportTag: "File Upload",
+            description: "Verifies user session and uploads the candidate resume PDF to ImageKit.",
           },
           {
             fromNodeId: "auth-media",
             toNodeId: "n8n",
             from: "Auth & Media (Clerk + ImageKit)",
-            to: "Orchestration (n8n Webhook + Retry)",
-            protocol: "HTTPS Async Webhook",
-            latency: "< 120ms ACK",
-            description: "Dispatches verified resume URL & JD payload for non-blocking orchestration.",
+            to: "Workflow Runner (n8n Webhooks)",
+            protocol: "Async Webhook",
+            transportTag: "HTTPS POST",
+            description: "Sends resume URL and job description to n8n without blocking the browser.",
           },
           {
             fromNodeId: "n8n",
             toNodeId: "gemini",
-            from: "Orchestration (n8n Webhook + Retry)",
-            to: "LLM (Gemini 2.5 Flash)",
-            protocol: "REST / JSON Prompt",
-            latency: "~1.5s async",
-            description: "Synthesizes tailored interview questions and evaluates transcript answers.",
+            from: "Workflow Runner (n8n Webhooks)",
+            to: "LLM Engine (Gemini AI)",
+            protocol: "JSON Validation",
+            transportTag: "LLM Prompt",
+            description: "Generates interview questions or grades transcripts and checks JSON output format.",
           },
           {
             fromNodeId: "gemini",
             toNodeId: "convex",
-            from: "LLM (Gemini 2.5 Flash)",
-            to: "Reactive DB (Convex)",
-            protocol: "Mutation Callback",
-            latency: "~45ms commit",
-            description: "Persists structured questions and rubric evaluations into Convex tables.",
+            from: "LLM Engine (Gemini AI)",
+            to: "Database (Convex)",
+            protocol: "Convex Mutation",
+            transportTag: "DB Write",
+            description: "Saves validated questions and rubric feedback into Convex tables.",
           },
           {
             fromNodeId: "convex",
             toNodeId: "client",
-            from: "Reactive DB (Convex)",
+            from: "Database (Convex)",
             to: "Client (Next.js + Web Speech)",
-            protocol: "WebSocket Sync",
-            latency: "< 50ms push",
-            description: "Streams real-time interview state and analytics deltas back to the browser.",
+            protocol: "Real-Time Subscription",
+            transportTag: "Live Sync",
+            description: "Pushes updated interview questions and evaluation results directly to the React UI.",
           },
         ],
       },
@@ -386,7 +404,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
           filename: "convex/schema.ts",
           language: "typescript",
           description:
-            "Normalized reactive tables linking candidate interview blueprints, live voice sessions, and Gemini AI evaluations.",
+            "Convex tables linking candidate interview setups, voice session transcripts, and AI feedback.",
           code: `import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
@@ -472,54 +490,54 @@ export default defineSchema({
           method: "POST",
           path: "/api/resumes/upload",
           auth: "Clerk JWT",
-          purpose: "Persists candidate resume PDF to ImageKit and stores metadata URL.",
+          purpose: "Uploads the candidate resume PDF to ImageKit and stores the returned URL.",
         },
         {
           method: "WEBHOOK",
           path: "n8n://interview/generate-questions",
-          auth: "HMAC / Webhook Secret",
-          purpose: "Async Gemini AI pipeline parsing resume + JD into structured questions.",
+          auth: "Webhook Secret",
+          purpose: "Calls Gemini AI asynchronously to generate questions from resume and JD text.",
         },
         {
           method: "MUTATION",
           path: "convex.sessions.appendTranscript",
           auth: "Clerk Session",
-          purpose: "Commits real-time Web Speech API answer transcripts per question.",
+          purpose: "Saves each spoken answer transcript from the Web Speech API.",
         },
         {
           method: "WEBHOOK",
           path: "n8n://interview/evaluate-session",
-          auth: "HMAC / Webhook Secret",
-          purpose: "Grades transcripts with Gemini AI and writes rubric scores to Convex.",
+          auth: "Webhook Secret",
+          purpose: "Runs Gemini AI grading on completed answers and writes scores to Convex.",
         },
         {
           method: "QUERY",
           path: "convex.evaluations.bySession",
           auth: "Clerk Session",
-          purpose: "Reactive WebSocket subscription powering the live analytics dashboard.",
+          purpose: "Subscribes to evaluation results and updates the dashboard automatically.",
         },
       ],
       tradeoffs: [
         {
-          topic: "State Synchronization & Real-Time Session Tracking",
-          decision: "Convex real-time reactive sync + n8n webhook orchestration",
-          alternativeRejected: "Monolithic Next.js API routes + client-side REST polling",
+          topic: "Avoiding HTTP Timeouts During Gemini Generation",
+          decision: "Async n8n webhooks with retry logic",
+          alternativeRejected: "Running Gemini SDK calls synchronously inside Next.js API routes",
           rationale:
-            "Convex pushes live state transitions over WebSockets without wasted polling intervals, while n8n isolates variable-latency LLM generation and evaluation outside serverless HTTP timeout windows.",
+            "Generating multi-question sets and grading full interview transcripts can exceed standard serverless HTTP request limits. Moving those calls to n8n keeps the web route fast and lets n8n retry transient model errors.",
         },
         {
-          topic: "Voice-to-Text Capture",
-          decision: "Free browser-native Web Speech API transcription",
-          alternativeRejected: "Paid third-party speech-to-text APIs & raw audio streaming servers",
+          topic: "Live Interview & Evaluation Updates",
+          decision: "Convex real-time subscriptions",
+          alternativeRejected: "Manual client-side REST polling with setInterval",
           rationale:
-            "Captures spoken answers directly in the browser at zero per-minute transcription cost and low client latency, forwarding clean text transcripts into Convex and Gemini evaluation pipelines.",
+            "Instead of repeatedly polling an API endpoint to check if Gemini finished generating questions or grades, Convex pushes updates straight to the UI as soon as n8n commits the mutation.",
         },
         {
-          topic: "Async LLM Reliability",
-          decision: "Decoupled Gemini AI prompts via n8n webhooks with retry logic",
-          alternativeRejected: "Synchronous inline Gemini SDK calls inside frontend API handlers",
+          topic: "Speech-to-Text Capture",
+          decision: "Browser-native Web Speech API",
+          alternativeRejected: "Paid third-party transcription APIs and custom audio servers",
           rationale:
-            "Enables automatic workflow retries, rate-limit backoff, and structured JSON validation without blocking the candidate interview UI.",
+            "Transcribes candidate answers directly in the browser without recurring per-minute API fees or extra audio streaming infrastructure.",
         },
       ],
     },
@@ -528,48 +546,50 @@ export default defineSchema({
       anchorId: "system-coinpath",
       slug: "coinpath-finance-ledger",
       title: "CoinPath — Personal Finance & Ledger Engine",
-      classification: "Full-Stack Ledger & Analytics",
+      classification: "MERN Full-Stack App",
       tagline:
-        "JWT-secured MERN financial ledger powered by MongoDB aggregation pipelines for real-time category analytics.",
+        "Helps users record daily income and expenses, filter transactions, and view monthly category spending breakdowns.",
       summary:
-        "Built a full-stack personal finance tracker and ledger engine with RESTful transaction APIs, JWT authentication, Mongoose data modeling, and MongoDB aggregation pipelines for category-level cashflow analytics.",
-      githubUrl: "https://github.com/ashish-ak05",
+        "Users sign in, add income or expense entries, and inspect monthly category breakdowns without waiting on slow client calculations. Built with a React and Tailwind frontend, Node.js and Express REST APIs secured by JWT authentication, and MongoDB aggregation pipelines.",
+      imageUrl: "/projects/coinpath.png",
+      repoUrl: "https://github.com/ashish-ak05",
+      liveUrl: "",
       stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
       pipelineHighlights: [
-        "RESTful income & expense transaction APIs with server-side validation",
-        "MongoDB aggregation pipelines for category breakdowns and time-series summaries",
-        "Stateless JWT authentication with user-scoped ledger isolation",
-        "Indexed Mongoose schema design for fast period and category filtering",
+        "JWT-protected REST APIs for creating, filtering, and deleting income/expense entries",
+        "MongoDB aggregation pipelines ($match, $group, $sort) for category and monthly totals",
+        "Compound Mongoose indexes scoped by userId and transaction date",
+        "Clean React + Tailwind dashboard for reviewing spending categories",
       ],
       previewMetrics: [
-        { label: "Analytics Engine", value: "MongoDB Aggregate", accent: "emerald" },
+        { label: "Analytics", value: "MongoDB Aggregate", accent: "emerald" },
         { label: "API Layer", value: "Express REST", accent: "cyan" },
-        { label: "Security", value: "JWT Auth", accent: "neutral" },
+        { label: "Auth", value: "JWT Bearer", accent: "neutral" },
         { label: "Frontend", value: "React + Tailwind", accent: "neutral" },
       ],
       previewSteps: [
         {
           step: "01",
-          title: "Authenticated Ledger Scope",
+          title: "Sign In & Scope Requests",
           detail:
-            "JWT middleware verifies bearer tokens and injects the authenticated userId into every ledger query and mutation.",
+            "Express middleware verifies the user's JWT token so every query and write is restricted to that user's ledger.",
         },
         {
           step: "02",
-          title: "Typed Transaction Ingestion",
+          title: "Validate & Store Transactions",
           detail:
-            "Express controllers validate amount, entry type (income/expense), category, and timestamp before writing via Mongoose.",
+            "API controllers validate amount, type (income/expense), category, and date before saving through Mongoose.",
         },
         {
           step: "03",
-          title: "Aggregation Pipeline Analytics",
+          title: "Aggregate Category Totals",
           detail:
-            "MongoDB $match -> $group -> $sort pipelines compute category totals and net balance directly inside the database engine.",
+            "MongoDB computes category sums and counts inside the database using indexed $match, $group, and $sort stages.",
         },
       ],
       architecture: {
         overview:
-          "Classic decoupled MERN client-server architecture where database-side MongoDB aggregation pipelines offload heavy grouping and summation from the Node.js event loop and React client.",
+          "Standard React and Express client-server setup where MongoDB aggregation pipelines compute category totals on the database side instead of pulling every raw transaction into JavaScript.",
         nodes: [
           {
             id: "react-ui",
@@ -577,29 +597,26 @@ export default defineSchema({
             layer: "client",
             tech: "React.js, Tailwind CSS",
             protocolBadge: "REST / JSON",
-            latencyBadge: "Optimistic UI",
             detail:
-              "Renders transaction ledgers, filter controls, and category expenditure charts.",
+              "Displays transaction lists, date/category filters, and monthly expense summaries.",
           },
           {
             id: "express-api",
             label: "API & Auth (Express + JWT)",
             layer: "edge",
             tech: "Node.js, Express.js, JWT",
-            protocolBadge: "Bearer JWT / REST",
-            latencyBadge: "~25ms API gate",
+            protocolBadge: "JWT Session Auth",
             detail:
-              "Enforces token verification, input validation, and clean REST resource routing.",
+              "Validates JWT bearer tokens, checks request payloads, and handles transaction CRUD endpoints.",
           },
           {
             id: "mongo-agg",
-            label: "Database (MongoDB Aggregate)",
+            label: "Database (MongoDB)",
             layer: "data",
             tech: "MongoDB, Mongoose",
-            protocolBadge: "Indexed Pipeline",
-            latencyBadge: "~15ms $group",
+            protocolBadge: "MongoDB Aggregate",
             detail:
-              "Stores indexed transaction documents and executes category/date aggregation pipelines.",
+              "Stores indexed transaction documents and runs aggregation pipelines for category analytics.",
           },
         ],
         flows: [
@@ -608,18 +625,18 @@ export default defineSchema({
             toNodeId: "express-api",
             from: "Client (React + Tailwind)",
             to: "API & Auth (Express + JWT)",
-            protocol: "REST / JSON + Bearer JWT",
-            latency: "~25ms",
-            description: "Creates, updates, filters, or deletes user-scoped ledger transactions.",
+            protocol: "REST / JSON",
+            transportTag: "JWT Bearer",
+            description: "Sends authenticated CRUD and analytics requests from the React app.",
           },
           {
             fromNodeId: "express-api",
             toNodeId: "mongo-agg",
             from: "API & Auth (Express + JWT)",
-            to: "Database (MongoDB Aggregate)",
-            protocol: "Mongoose ODM / Aggregate",
-            latency: "~15ms",
-            description: "Runs compound-indexed queries and $match -> $group -> $sort stages.",
+            to: "Database (MongoDB)",
+            protocol: "Mongoose ODM",
+            transportTag: "Indexed Query",
+            description: "Executes indexed transaction writes and category aggregation pipelines.",
           },
         ],
       },
@@ -630,7 +647,7 @@ export default defineSchema({
           filename: "models/Transaction.js",
           language: "javascript",
           description:
-            "Compound-indexed transaction schema paired with a MongoDB aggregation pipeline for category analytics.",
+            "Compound-indexed Mongoose schema and aggregation query used to summarize monthly spending by category.",
           code: `import mongoose from "mongoose";
 
 const transactionSchema = new mongoose.Schema(
@@ -676,7 +693,7 @@ transactionSchema.index({ userId: 1, type: 1, category: 1 });
 
 export const Transaction = mongoose.model("Transaction", transactionSchema);
 
-// Example category analytics aggregation pipeline
+// Category analytics aggregation pipeline
 export async function getCategoryAnalytics(userId, startDate, endDate) {
   return Transaction.aggregate([
     {
@@ -701,42 +718,42 @@ export async function getCategoryAnalytics(userId, startDate, endDate) {
         {
           method: "POST",
           path: "/api/auth/login",
-          auth: "Public -> Issues JWT",
-          purpose: "Verifies credentials and returns a signed stateless JWT bearer token.",
+          auth: "Public -> Returns JWT",
+          purpose: "Checks credentials and issues a signed JWT for API requests.",
         },
         {
           method: "GET",
           path: "/api/transactions",
           auth: "Bearer JWT",
-          purpose: "Fetches user-scoped income and expense entries with date/category filters.",
+          purpose: "Lists the user's transactions filtered by date range and category.",
         },
         {
           method: "POST",
           path: "/api/transactions",
           auth: "Bearer JWT",
-          purpose: "Validates and writes a new Mongoose ledger transaction document.",
+          purpose: "Validates and saves a new income or expense record.",
         },
         {
           method: "GET",
           path: "/api/analytics/categories",
           auth: "Bearer JWT",
-          purpose: "Executes MongoDB $match -> $group -> $sort pipeline for category totals.",
+          purpose: "Returns category totals computed by the MongoDB aggregation pipeline.",
         },
       ],
       tradeoffs: [
         {
-          topic: "Analytics Computation Location",
-          decision: "MongoDB native aggregation pipelines ($match, $group, $sort)",
-          alternativeRejected: "Fetching all raw transactions into Node.js or React for client-side reduction",
+          topic: "Running Analytics Inside MongoDB",
+          decision: "MongoDB aggregation pipelines ($match, $group, $sort)",
+          alternativeRejected: "Fetching all raw transactions into Node.js or React to sum them in memory",
           rationale:
-            "Pushing grouping and summation into MongoDB reduces network payload size, avoids blocking the Node.js event loop on large ledgers, and leverages compound indexes on userId and occurredAt.",
+            "Summing inside MongoDB keeps response payloads small and uses the compound userId + occurredAt index instead of shipping full transaction history over the network.",
         },
         {
-          topic: "Authentication Mechanism",
-          decision: "Stateless JWT verification middleware on REST endpoints",
-          alternativeRejected: "Server-memory session stores",
+          topic: "Stateless API Authentication",
+          decision: "JWT bearer token verification in Express middleware",
+          alternativeRejected: "In-memory server session storage",
           rationale:
-            "Allows the Express API tier to remain stateless and cleanly separates frontend React state from backend API authorization.",
+            "Keeps the Express backend stateless and simple to connect from a separate React frontend.",
         },
       ],
     },
@@ -745,136 +762,134 @@ export async function getCategoryAnalytics(userId, startDate, endDate) {
       anchorId: "system-ai-content",
       slug: "ai-content-workflow-platform",
       title: "AI-Integrated Blog Generation Platform",
-      classification: "AI Publishing & Prompt Pipeline",
+      classification: "Next.js + MERN AI Tool",
       tagline:
-        "Multi-stage Gemini prompt-chaining platform with structured markdown/JSON sanitization and full-stack publishing.",
+        "Helps writers go from a topic idea to a structured outline, markdown draft, and published blog post.",
       summary:
-        "Engineered a full-stack Next.js and MERN content generation platform that chains Gemini AI prompts into sanitized markdown and JSON payloads ready for persistent editing and publishing.",
-      githubUrl: "https://github.com/ashish-ak05",
+        "Writers enter a topic and tone, review a generated outline, and edit a clean markdown draft before saving or publishing. Built with Next.js, Node.js, Express, MongoDB, and Gemini AI using two-step prompt chaining and strict JSON/markdown cleanup before saving to the database.",
+      imageUrl: "/projects/ai-blog.png",
+      repoUrl: "https://github.com/ashish-ak05",
+      liveUrl: "",
       stack: ["Next.js", "MERN Stack", "Gemini AI", "REST APIs"],
       pipelineHighlights: [
-        "Multi-step prompt-chaining pipeline (outline synthesis -> section drafting -> metadata extraction)",
-        "Deterministic markdown and JSON output sanitization before persistence",
-        "Full-stack draft, review, and publishing workflow over REST APIs",
+        "Two-step Gemini prompt chain: generates an outline JSON first, then drafts markdown sections",
+        "Strips accidental markdown code fences and checks required fields before database writes",
+        "Full draft, edit, and publish workflow backed by MongoDB and REST APIs",
       ],
       previewMetrics: [
-        { label: "LLM Pattern", value: "Prompt Chaining", accent: "emerald" },
-        { label: "Output Guard", value: "JSON + Markdown", accent: "cyan" },
-        { label: "Core Stack", value: "Next.js + MERN", accent: "neutral" },
-        { label: "Transport", value: "REST APIs", accent: "neutral" },
+        { label: "Prompt Flow", value: "2-Step Chain", accent: "emerald" },
+        { label: "Output Check", value: "JSON Validation", accent: "cyan" },
+        { label: "Stack", value: "Next.js + MERN", accent: "neutral" },
+        { label: "API", value: "REST Endpoints", accent: "neutral" },
       ],
       previewSteps: [
         {
           step: "01",
-          title: "Prompt-Chaining Pipeline",
+          title: "Generate Outline",
           detail:
-            "Breaks content generation into structured stages: topic framing, outline generation, and grounded body synthesis via Gemini AI.",
+            "User submits a topic brief; Stage 1 calls Gemini AI to produce a structured title, tags, and section outline.",
         },
         {
           step: "02",
-          title: "Sanitization & Schema Validation",
+          title: "Draft & Validate Output",
           detail:
-            "Strips malformed fences/unsafe HTML and normalizes structured JSON metadata (title, slug, tags, markdown body).",
+            "Stage 2 drafts the markdown body, strips stray code fences or unsafe HTML, and validates the JSON payload.",
         },
         {
           step: "03",
-          title: "Persist & Publish",
+          title: "Edit & Publish",
           detail:
-            "REST APIs save validated drafts into MongoDB and expose editorial publishing controls inside Next.js.",
+            "Validated drafts are saved in MongoDB so the writer can review, edit, and publish through REST endpoints.",
         },
       ],
       architecture: {
         overview:
-          "Separates multi-step Gemini prompt orchestration from editorial storage via a strict sanitization boundary so raw LLM variance never corrupts persisted documents.",
+          "Splits blog generation into an outline stage and a drafting stage, validating and cleaning LLM JSON/markdown responses before storing posts in MongoDB.",
         nodes: [
           {
             id: "nextjs-studio",
-            label: "Client (Next.js Editorial Studio)",
+            label: "Client (Next.js Editor)",
             layer: "client",
             tech: "Next.js, React",
             protocolBadge: "REST / JSON",
-            latencyBadge: "SSR + Editor UI",
             detail:
-              "Provides topic input, stage-by-stage generation controls, markdown preview, and publishing state toggles.",
+              "Provides the topic form, live markdown preview, and draft-to-publish controls.",
           },
           {
             id: "workflow-api",
-            label: "Orchestration (Prompt Chain & Sanitizer)",
+            label: "API & Validator (Express)",
             layer: "orchestration",
             tech: "Node.js, Express, REST APIs",
-            protocolBadge: "HTTP POST + Guard",
-            latencyBadge: "Schema Sanitizer",
+            protocolBadge: "JSON Validation",
             detail:
-              "Executes sequential Gemini calls and enforces structured JSON + clean markdown sanitization.",
+              "Runs the two-step prompt calls and cleans/validates returned JSON and markdown before saving.",
           },
           {
             id: "gemini-model",
-            label: "LLM (Gemini AI Synthesizer)",
+            label: "LLM Engine (Gemini AI)",
             layer: "ai",
             tech: "Gemini AI",
             protocolBadge: "Chained Prompts",
-            latencyBadge: "2-stage pipeline",
             detail:
-              "Produces structured outlines, SEO metadata JSON, and long-form technical markdown.",
+              "Produces the outline JSON first and then generates section-by-section markdown text.",
           },
           {
             id: "mongo-cms",
-            label: "Database (MongoDB Content Store)",
+            label: "Database (MongoDB)",
             layer: "data",
             tech: "MongoDB",
             protocolBadge: "Validated Write",
-            latencyBadge: "~20ms persist",
             detail:
-              "Persists versioned drafts, sanitized markdown bodies, and published article records.",
+              "Stores validated drafts and published blog posts.",
           },
         ],
         flows: [
           {
             fromNodeId: "nextjs-studio",
             toNodeId: "workflow-api",
-            from: "Client (Next.js Editorial Studio)",
-            to: "Orchestration (Prompt Chain & Sanitizer)",
+            from: "Client (Next.js Editor)",
+            to: "API & Validator (Express)",
             protocol: "REST / JSON",
-            latency: "~30ms",
-            description: "Submits topic brief, tone, and target structure to prompt pipeline.",
+            transportTag: "HTTP POST",
+            description: "Submits the topic brief, target audience, and publish actions.",
           },
           {
             fromNodeId: "workflow-api",
             toNodeId: "gemini-model",
-            from: "Orchestration (Prompt Chain & Sanitizer)",
-            to: "LLM (Gemini AI Synthesizer)",
+            from: "API & Validator (Express)",
+            to: "LLM Engine (Gemini AI)",
             protocol: "Chained Prompts",
-            latency: "~1.4s / stage",
-            description: "Stage 1 generates outline JSON; Stage 2 drafts markdown sections.",
+            transportTag: "2-Step LLM",
+            description: "Calls Gemini for outline JSON first, then drafts markdown sections.",
           },
           {
             fromNodeId: "gemini-model",
             toNodeId: "workflow-api",
-            from: "LLM (Gemini AI Synthesizer)",
-            to: "Orchestration (Prompt Chain & Sanitizer)",
-            protocol: "Sanitized JSON + MD",
-            latency: "< 10ms guard",
-            description: "Strips malformed fences/HTML and validates against strict payload contract.",
+            from: "LLM Engine (Gemini AI)",
+            to: "API & Validator (Express)",
+            protocol: "JSON Validation",
+            transportTag: "Schema Check",
+            description: "Cleans markdown fences and verifies fields before persistence.",
           },
           {
             fromNodeId: "workflow-api",
             toNodeId: "mongo-cms",
-            from: "Orchestration (Prompt Chain & Sanitizer)",
-            to: "Database (MongoDB Content Store)",
+            from: "API & Validator (Express)",
+            to: "Database (MongoDB)",
             protocol: "Validated Write",
-            latency: "~20ms",
-            description: "Stores sanitized markdown & metadata for editorial publishing.",
+            transportTag: "MongoDB Save",
+            description: "Saves the checked draft and metadata into MongoDB.",
           },
         ],
       },
       schemas: [
         {
           id: "ai-content-contract",
-          title: "Sanitized Pipeline Payload & Post Document",
+          title: "Blog Pipeline Payload & Post Document",
           filename: "contracts/contentPipeline.ts",
           language: "typescript",
           description:
-            "Typed contract enforcing clean separation between chained Gemini JSON output, sanitized markdown, and MongoDB publishing state.",
+            "TypeScript contract separating the outline output, cleaned markdown body, and MongoDB post status.",
           code: `export type PublishStatus = "draft" | "review" | "published";
 
 export interface PromptChainOutline {
@@ -892,11 +907,11 @@ export interface SanitizedArticleDocument {
   title: string;
   slug: string;
   tags: string[];
-  markdownBody: string; // Sanitized markdown output
+  markdownBody: string; // Cleaned markdown output
   status: PublishStatus;
   pipelineMetadata: {
     model: "gemini";
-    stagesCompleted: ("outline" | "draft" | "sanitize")[];
+    stagesCompleted: ("outline" | "draft" | "validated")[];
   };
   updatedAt: string;
 }`,
@@ -906,42 +921,35 @@ export interface SanitizedArticleDocument {
         {
           method: "POST",
           path: "/api/pipeline/outline",
-          auth: "Session / API Auth",
-          purpose: "Stage 1 Gemini prompt generating structured JSON outline and tags.",
+          auth: "Session Auth",
+          purpose: "Runs Stage 1 Gemini prompt to return a structured post outline.",
         },
         {
           method: "POST",
           path: "/api/pipeline/generate",
-          auth: "Session / API Auth",
-          purpose: "Stage 2 chained prompt drafting sections and running markdown/JSON sanitizer.",
+          auth: "Session Auth",
+          purpose: "Drafts sections from the outline and cleans markdown/JSON output.",
         },
         {
           method: "POST",
           path: "/api/posts",
-          auth: "Session / API Auth",
-          purpose: "Persists validated draft or published article into MongoDB.",
+          auth: "Session Auth",
+          purpose: "Saves the validated draft document to MongoDB.",
         },
         {
           method: "PATCH",
           path: "/api/posts/:id/publish",
-          auth: "Session / API Auth",
-          purpose: "Transitions editorial status from draft/review to published.",
+          auth: "Session Auth",
+          purpose: "Marks an edited draft as published.",
         },
       ],
       tradeoffs: [
         {
-          topic: "Generation Reliability",
-          decision: "Sequential prompt-chaining (Outline -> Draft -> Sanitize)",
-          alternativeRejected: "Single monolithic zero-shot prompt for entire article + metadata",
+          topic: "Validating LLM JSON Before Database Writes",
+          decision: "Two-step prompt chain + cleanup & schema check before MongoDB save",
+          alternativeRejected: "Single giant prompt saved directly to the database",
           rationale:
-            "Chaining smaller focused prompts dramatically improves structural adherence, keeps JSON metadata parseable, and makes individual stages easy to inspect or regenerate.",
-        },
-        {
-          topic: "LLM Output Safety & Storage Integrity",
-          decision: "Dedicated markdown/JSON sanitization layer prior to DB persistence",
-          alternativeRejected: "Saving and rendering raw model responses directly",
-          rationale:
-            "Protects the publishing workflow against malformed JSON fences, inconsistent headings, and unsafe HTML markup.",
+            "Breaking outline and drafting into two smaller prompts produces cleaner structure, and checking the JSON before writing prevents malformed LLM responses from breaking the editor UI.",
         },
       ],
     },
@@ -951,40 +959,32 @@ export interface SanitizedArticleDocument {
     {
       id: "skills-languages",
       category: "Languages",
-      description: "Core programming languages for systems, DSA, and full-stack web engineering.",
-      items: ["Java", "C/C++", "SQL", "JavaScript", "TypeScript", "Python"],
+      description: "Core languages used for web backends, scripting, queries, and DSA.",
+      items: ["JavaScript", "Java", "C++", "SQL"],
     },
     {
       id: "skills-frontend",
       category: "Frontend",
-      description: "Component architecture, server/client rendering, and responsive styling.",
-      items: ["React.js", "Next.js", "HTML5", "Tailwind CSS"],
+      description: "UI components, routing, styling, and browser APIs.",
+      items: ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS"],
     },
     {
       id: "skills-backend",
-      category: "Backend & Databases",
-      description: "Reactive real-time backends, relational/document stores, and API design.",
-      items: ["Node.js", "Express.js", "MongoDB", "MySQL", "Convex", "RESTful APIs"],
+      category: "Backend",
+      description: "Server routes, REST API design, and middleware.",
+      items: ["Node.js", "Express.js", "REST APIs"],
+    },
+    {
+      id: "skills-databases",
+      category: "Databases",
+      description: "Document stores, relational SQL, and real-time sync.",
+      items: ["MongoDB", "MySQL", "Convex"],
     },
     {
       id: "skills-tools",
-      category: "Tools & Cloud",
-      description: "Workflow automation, authentication, media pipelines, and deployment.",
-      items: [
-        "Git",
-        "GitHub",
-        "VS Code",
-        "n8n (Workflow Automation)",
-        "Clerk",
-        "ImageKit",
-        "Vercel",
-      ],
-    },
-    {
-      id: "skills-core",
-      category: "Core CS",
-      description: "Computer science fundamentals applied to scalable software design.",
-      items: ["Object-Oriented Programming (OOP)", "Data Structures & Algorithms (DSA)"],
+      category: "Tools & Platforms",
+      description: "Version control, hosting, auth, media, and automation.",
+      items: ["Git", "GitHub", "VS Code", "Vercel", "n8n", "Clerk", "ImageKit"],
     },
   ],
 
@@ -993,11 +993,11 @@ export interface SanitizedArticleDocument {
       id: "lead-nss",
       title: "Head Boy, NSS BVCOE",
       organization: "National Service Scheme — BVCOE New Delhi",
-      scope: "200+ Volunteers Led • 7-Day Special Camp",
+      scope: "200+ Volunteers • 7-Day Special Camp",
       highlights: [
-        "Led a unit of 200+ student volunteers across community outreach and institutional initiatives.",
-        "Organized and executed the flagship 7-Day Special Camp end-to-end.",
-        "Awarded both Best Leader and Best Volunteer recognitions.",
+        "Led 200+ student volunteers across campus and community outreach programs.",
+        "Organized and ran the 7-Day Special Camp.",
+        "Received both the Best Leader and Best Volunteer awards.",
       ],
       metrics: ["200+ Volunteers", "7-Day Special Camp", "Best Leader Award", "Best Volunteer Award"],
     },
@@ -1007,8 +1007,8 @@ export interface SanitizedArticleDocument {
       organization: "Bharati Vidyapeeth's Computer Society of India (BVPCSI)",
       scope: "BVEST Technical Fest • Alumni Meet",
       highlights: [
-        "Coordinated large-scale operations, scheduling, and execution for the BVEST Technical Fest.",
-        "Planned and managed cross-team logistics for the BVPCSI Alumni Meet.",
+        "Coordinated event operations, schedules, and student teams for the BVEST Technical Fest.",
+        "Managed logistics for the BVPCSI Alumni Meet.",
       ],
       metrics: ["BVPCSI Event Head", "BVEST Technical Fest", "Alumni Meet"],
     },
@@ -1016,31 +1016,165 @@ export interface SanitizedArticleDocument {
       id: "lead-nyf",
       title: "Rajasthan Contingent Manager",
       organization: "National Youth Festival (NYF 2025)",
-      scope: "NYF 2025 • State Contingent Operations",
+      scope: "NYF 2025 • Contingent Coordination",
       highlights: [
-        "Served as Rajasthan Contingent Manager at National Youth Festival (NYF 2025), overseeing contingent coordination and logistics.",
+        "Served as Rajasthan Contingent Manager at NYF 2025, handling team coordination and event logistics.",
       ],
       metrics: ["NYF 2025", "Rajasthan Contingent Manager"],
+    },
+  ],
+
+  engineeringNotes: [
+    {
+      id: "note-01",
+      logNumber: "NOTE 01",
+      systemTag: "DRDO Prototype • n8n + Gemini",
+      title: "Parsing Unpredictable Gemini JSON in n8n",
+      problem:
+        "Interview question rendering broke intermittently when webhook responses came back from n8n.",
+      rootCause:
+        "Gemini frequently wrapped JSON arrays inside markdown code fences (```json ... ```) or nested them under keys like { output } or { questions } instead of returning a bare JSON array.",
+      fix:
+        "Added a multi-step extractor (parseN8nResponse + extractQuestionsArray) that strips markdown fences with regex, parses safely, unwraps nested objects, and falls back to an empty array guard.",
+      outcome:
+        "Frontend question loading stopped crashing on formatting drift and safely handles malformed webhook payloads.",
+      codeSnippet: {
+        filename: "lib/parseN8nResponse.ts",
+        language: "typescript",
+        code: `export interface InterviewQuestion {
+  questionId: string;
+  prompt: string;
+  topic: string;
+}
+
+export function parseN8nResponse(raw: unknown): unknown {
+  if (typeof raw !== "string") return raw;
+  const cleaned = raw
+    .trim()
+    .replace(/^\`\`\`(?:json)?\\s*/i, "")
+    .replace(/\\s*\`\`\`$/i, "");
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    return [];
+  }
+}
+
+export function extractQuestionsArray(payload: unknown): InterviewQuestion[] {
+  const parsed = parseN8nResponse(payload);
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed && typeof parsed === "object") {
+    const obj = parsed as Record<string, unknown>;
+    const candidate = obj.questions ?? obj.output ?? obj.data;
+    if (typeof candidate === "string") return extractQuestionsArray(candidate);
+    if (Array.isArray(candidate)) return candidate as InterviewQuestion[];
+  }
+  return []; // Empty-array guard prevents UI crash
+}`,
+      },
+      relatedAnchorId: "system-mock-interview",
+    },
+    {
+      id: "note-02",
+      logNumber: "NOTE 02",
+      systemTag: "Web Speech API • Voice Capture",
+      title: "Preventing Browser Web Speech API Microphone Abort Loops",
+      problem:
+        "Voice interviews spammed `aborted` errors and dropped microphone state whenever candidates paused or restarted speech capture.",
+      rootCause:
+        "Calling recognition.start() while a previous SpeechRecognition instance was still tearing down triggered browser InvalidStateError and abort loops.",
+      fix:
+        "Introduced a ref-based lifecycle guard (isListeningRef) checked before starting recognition, paired with explicit onend cleanup before re-arming.",
+      outcome:
+        "Stabilized live browser voice-to-text capture across candidate pauses and question transitions without aborted error spam.",
+      codeSnippet: {
+        filename: "hooks/useVoiceCapture.ts",
+        language: "typescript",
+        code: `const isListeningRef = useRef(false);
+const recognitionRef = useRef<SpeechRecognition | null>(null);
+
+function startListening() {
+  const rec = recognitionRef.current;
+  if (!rec || isListeningRef.current) return; // Prevent overlapping start()
+
+  isListeningRef.current = true;
+  rec.onend = () => {
+    isListeningRef.current = false; // Release only after teardown completes
+  };
+  rec.onerror = (event) => {
+    if (event.error === "aborted") {
+      isListeningRef.current = false;
+    }
+  };
+
+  try {
+    rec.start();
+  } catch {
+    isListeningRef.current = false;
+  }
+}`,
+      },
+      relatedAnchorId: "system-mock-interview",
+    },
+    {
+      id: "note-03",
+      logNumber: "NOTE 03",
+      systemTag: "CoinPath • MongoDB Aggregation",
+      title: "Category Expense Analytics via MongoDB Aggregation (CoinPath)",
+      problem:
+        "Computing monthly expense breakdowns by reducing raw transaction arrays in client/Node code forced fetching full ledger history.",
+      rootCause:
+        "Client-side array loops transferred unnecessary documents over the network and re-computed sums on every dashboard render.",
+      fix:
+        "Moved category totals into a MongoDB $match + $group + $sort aggregation pipeline backed by compound indexes on userId and occurredAt.",
+      outcome:
+        "The dashboard fetches compact pre-grouped category totals in a single database query, keeping responses fast and clean.",
+      codeSnippet: {
+        filename: "services/analytics.js",
+        language: "javascript",
+        code: `export async function getMonthlyCategoryTotals(userId, startDate, endDate) {
+  return Transaction.aggregate([
+    {
+      $match: {
+        userId: new mongoose.Types.ObjectId(userId),
+        type: "expense",
+        occurredAt: { $gte: startDate, $lte: endDate },
+      },
+    },
+    {
+      $group: {
+        _id: "$category",
+        totalSpent: { $sum: "$amount" },
+        transactions: { $sum: 1 },
+      },
+    },
+    { $sort: { totalSpent: -1 } },
+  ]);
+}`,
+      },
+      relatedAnchorId: "system-coinpath",
     },
   ],
 };
 
 /**
  * Generates deterministic, section-linked text chunks directly from PORTFOLIO_DATA
- * so the UI and any AI RAG endpoint share one verified source of truth.
+ * so the UI and /api/chat route share one verified source of truth.
  */
 export function buildPortfolioRAGChunks(data: PortfolioData = PORTFOLIO_DATA): PortfolioRAGChunk[] {
   const chunks: PortfolioRAGChunk[] = [
     {
       id: "rag-personal",
       section: "Profile & Education",
-      anchorId: "hero",
+      anchorId: "about",
       title: `${data.personal.name} — ${data.personal.role}`,
       content: [
         `Name: ${data.personal.name}`,
         `Role: ${data.personal.role}`,
         `Location: ${data.personal.location}`,
-        `About Summary: ${data.personal.aboutSummary}`,
+        `Current Focus: ${data.personal.currentFocus}`,
+        `About: ${data.personal.aboutSummary}`,
         `Email: ${data.personal.contact.email}`,
         `Phone: ${data.personal.contact.phone}`,
         `GitHub: ${data.personal.contact.github}`,
@@ -1051,7 +1185,7 @@ export function buildPortfolioRAGChunks(data: PortfolioData = PORTFOLIO_DATA): P
             `Education: ${edu.degree} at ${edu.institution}${edu.boardOrUniversity ? ` (${edu.boardOrUniversity})` : ""}, ${edu.location} (${edu.period})`
         ),
       ].join("\n"),
-      keywords: ["ashish kumar", "education", "bvcoe", "ggsipu", "cbse", "contact", "resume", "email", "github", "linkedin"],
+      keywords: ["ashish kumar", "education", "bvcoe", "ggsipu", "cbse", "contact", "resume", "email", "github", "linkedin", "gate 2027"],
     },
     ...data.experience.map((exp) => ({
       id: `rag-${exp.id}`,
@@ -1096,7 +1230,7 @@ export function buildPortfolioRAGChunks(data: PortfolioData = PORTFOLIO_DATA): P
       id: "rag-skills",
       section: "Technical Skills",
       anchorId: "skills",
-      title: "Grouped Technical Skills",
+      title: "Technical Skills",
       content: data.skills
         .map((group) => `${group.category}: ${group.items.join(", ")}`)
         .join("\n"),
@@ -1112,6 +1246,14 @@ export function buildPortfolioRAGChunks(data: PortfolioData = PORTFOLIO_DATA): P
         .join("\n"),
       keywords: ["nss", "head boy", "best leader", "best volunteer", "bvpcsi", "bvest", "nyf 2025", "leadership"],
     },
+    ...data.engineeringNotes.map((note) => ({
+      id: `rag-${note.id}`,
+      section: "Engineering Notes",
+      anchorId: "notes",
+      title: `${note.logNumber} (${note.systemTag}): ${note.title}`,
+      content: `Problem: ${note.problem}\nRoot Cause: ${note.rootCause}\nFix: ${note.fix}\nOutcome: ${note.outcome}`,
+      keywords: [note.logNumber.toLowerCase(), note.systemTag.toLowerCase(), "bug fix", "debugging", "engineering notes"],
+    })),
   ];
 
   return chunks;

@@ -1,6 +1,6 @@
 import { ArchitectureShowcase } from "@/components/ArchitectureShowcase";
 import { AboutMe } from "@/components/portfolio/AboutMe";
-import { BentoGridSection as BentoOverview } from "@/components/portfolio/BentoGridSection";
+import { EngineeringNotes } from "@/components/portfolio/EngineeringNotes";
 import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
 import { HeroSection } from "@/components/portfolio/HeroSection";
 import { LeadershipAndContact } from "@/components/portfolio/LeadershipAndContact";
@@ -17,9 +17,9 @@ export default function HomePage() {
         <main>
           <HeroSection />
           <AboutMe />
-          <BentoOverview />
-          <ArchitectureShowcase />
           <ExperienceSection />
+          <ArchitectureShowcase />
+          <EngineeringNotes />
           <SkillsSection />
         </main>
 

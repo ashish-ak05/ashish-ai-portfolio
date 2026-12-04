@@ -7,9 +7,9 @@ import {
   AlertCircle,
   Bot,
   Mail,
+  MessageSquare,
   RotateCcw,
   Send,
-  Sparkles,
   Square,
   User,
 } from "lucide-react";
@@ -103,18 +103,18 @@ export function AskAiDrawer({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Badge
               variant="outline"
-              className="border-emerald-500/35 bg-emerald-500/10 font-mono text-[10px] text-emerald-700 dark:text-emerald-300"
+              className="border-primary/35 bg-primary/10 font-mono text-[10px] text-primary"
             >
-              <Sparkles className="size-3 text-emerald-600 dark:text-emerald-400" />
-              RAG_ASSISTANT // GEMINI
+              <MessageSquare className="size-3" />
+              PORTFOLIO_ASSISTANT // GEMINI
             </Badge>
 
             {isGenerating ? (
               <Badge
                 variant="outline"
-                className="border-emerald-500/40 bg-emerald-500/15 font-mono text-[10px] text-emerald-700 dark:text-emerald-300"
+                className="border-primary/40 bg-primary/10 font-mono text-[10px] text-primary"
               >
-                <span className="mr-1.5 inline-block size-1.5 animate-pulse rounded-full bg-emerald-500" />
+                <span className="mr-1.5 inline-block size-1.5 rounded-full bg-primary" />
                 Streaming...
               </Badge>
             ) : messages.length > 0 ? (
@@ -132,12 +132,12 @@ export function AskAiDrawer({
           </div>
 
           <SheetTitle className="mt-1 flex items-center gap-2 text-base text-foreground">
-            <Bot className="size-4 text-cyan-600 dark:text-cyan-400" />
+            <Bot className="size-4 text-primary" />
             Ask Ashish&apos;s AI
           </SheetTitle>
           <SheetDescription className="text-xs text-muted-foreground">
-            Recruiter &amp; engineering assistant grounded strictly in{" "}
-            <code className="font-mono text-foreground/85">src/data/portfolio.ts</code>.
+            Answers questions grounded directly in{" "}
+            <code className="font-mono text-foreground">src/data/portfolio.ts</code>.
           </SheetDescription>
         </SheetHeader>
 
@@ -145,20 +145,19 @@ export function AskAiDrawer({
           {messages.length === 0 ? (
             <div className="space-y-5 py-2">
               <div className="rounded-xl border border-border bg-card p-4">
-                <div className="font-mono text-[11px] text-cyan-600 uppercase dark:text-cyan-400">
+                <div className="font-mono text-[11px] text-primary uppercase">
                   Verified Profile Assistant
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                   Ask about Ashish&apos;s DRDO (SSPL) internship, CIMSME
                   frontend work, B.Tech CSE (BVCOE) education, NSS &amp; BVPCSI
-                  leadership, or architectural trade-offs across his 3 flagship
-                  systems.
+                  leadership, or architectural trade-offs across his 3 systems.
                 </p>
               </div>
 
               <div className="space-y-2.5">
                 <div className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-                  Recruiter Starter Prompts
+                  Starter Prompts
                 </div>
                 <div className="grid gap-2">
                   {RECRUITER_STARTER_PROMPTS.map((prompt) => (
@@ -167,10 +166,10 @@ export function AskAiDrawer({
                       type="button"
                       disabled={isGenerating}
                       onClick={() => handleSend(prompt)}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3.5 py-2.5 text-left font-mono text-xs text-foreground transition-colors hover:border-emerald-500/45 hover:bg-emerald-500/10 hover:text-emerald-800 disabled:pointer-events-none disabled:opacity-50 dark:hover:text-emerald-200"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3.5 py-2.5 text-left font-mono text-xs text-foreground transition-colors hover:border-primary/50 hover:bg-muted disabled:pointer-events-none disabled:opacity-50"
                     >
                       <span>{prompt}</span>
-                      <Sparkles className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <MessageSquare className="size-3.5 shrink-0 text-primary" />
                     </button>
                   ))}
                 </div>
@@ -195,12 +194,12 @@ export function AskAiDrawer({
                     <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                       {isUser ? (
                         <>
-                          <span>Recruiter</span>
-                          <User className="size-3 text-cyan-600 dark:text-cyan-400" />
+                          <span>You</span>
+                          <User className="size-3 text-foreground" />
                         </>
                       ) : (
                         <>
-                          <Bot className="size-3 text-emerald-600 dark:text-emerald-400" />
+                          <Bot className="size-3 text-primary" />
                           <span>Ashish&apos;s AI</span>
                         </>
                       )}
@@ -209,7 +208,7 @@ export function AskAiDrawer({
                     <div
                       className={`max-w-[92%] rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed sm:text-[13px] ${
                         isUser
-                          ? "border-cyan-500/35 bg-cyan-500/10 text-cyan-950 dark:text-cyan-50"
+                          ? "border-primary/40 bg-primary/10 text-foreground"
                           : "border-border bg-card text-foreground"
                       }`}
                     >
@@ -230,15 +229,15 @@ export function AskAiDrawer({
               })}
 
               {isGenerating && (
-                <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
-                  <span className="inline-block size-2 animate-pulse rounded-full bg-emerald-500" />
-                  <span>Streaming response from Gemini...</span>
+                <div className="flex items-center gap-2 font-mono text-[11px] text-primary">
+                  <span className="inline-block size-2 rounded-full bg-primary" />
+                  <span>Streaming response...</span>
                 </div>
               )}
 
               {error && (
-                <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-900 dark:text-rose-200">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-rose-700 dark:text-rose-300">
+                <div className="rounded-xl border border-destructive/35 bg-destructive/10 p-3 text-xs text-destructive">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium">
                     <AlertCircle className="size-3.5" />
                     Stream Error
                   </div>
@@ -250,7 +249,7 @@ export function AskAiDrawer({
                       nativeButton={false}
                       variant="outline"
                       size="xs"
-                      className="border-rose-500/40 bg-rose-500/10 font-mono text-[11px] text-rose-800 hover:bg-rose-500/20 dark:text-rose-100"
+                      className="border-destructive/40 bg-background font-mono text-[11px] text-foreground hover:bg-muted"
                       render={
                         <a href={`mailto:${PORTFOLIO_DATA.personal.contact.email}`} />
                       }
@@ -280,7 +279,7 @@ export function AskAiDrawer({
             placeholder="Ask about DRDO, Convex, n8n, CoinPath, DSA..."
             aria-label="Ask Ashish's AI"
             disabled={isGenerating}
-            className="h-9 border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-emerald-500"
+            className="h-9 border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary"
           />
 
           {isGenerating ? (
@@ -290,7 +289,7 @@ export function AskAiDrawer({
               variant="outline"
               onClick={() => stop()}
               aria-label="Stop streaming"
-              className="border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+              className="border-primary/40 bg-primary/10 text-primary hover:bg-primary/20"
             >
               <Square className="size-3.5 fill-current" />
             </Button>
@@ -300,7 +299,7 @@ export function AskAiDrawer({
               size="icon-lg"
               disabled={!input.trim()}
               aria-label="Send message"
-              className="bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
             >
               <Send className="size-4" />
             </Button>

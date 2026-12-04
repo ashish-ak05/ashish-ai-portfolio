@@ -27,16 +27,15 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#09090B",
+          backgroundColor: "#111110",
           backgroundImage:
-            "radial-gradient(circle at 18% 15%, rgba(16, 185, 129, 0.18), transparent 45%), radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.16), transparent 45%), linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 100% 100%, 48px 48px, 48px 48px",
+            "radial-gradient(#EDEDEC 0.8px, transparent 0.8px)",
+          backgroundSize: "24px 24px",
           padding: "48px",
-          color: "#FAFAFA",
+          color: "#EDEDEC",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Outer Obsidian Engineering Frame */}
         <div
           style={{
             width: "100%",
@@ -44,13 +43,13 @@ export default function OpenGraphImage() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            backgroundColor: "rgba(17, 17, 19, 0.92)",
-            border: "1px solid #27272A",
-            borderRadius: "24px",
+            backgroundColor: "#181817",
+            border: "1px solid #2A2A28",
+            borderRadius: "20px",
             padding: "44px 48px",
           }}
         >
-          {/* Top Terminal Bar */}
+          {/* Top Header */}
           <div
             style={{
               display: "flex",
@@ -73,10 +72,10 @@ export default function OpenGraphImage() {
                   justifyContent: "center",
                   width: "36px",
                   height: "36px",
-                  borderRadius: "10px",
-                  backgroundColor: "rgba(16, 185, 129, 0.14)",
-                  border: "1px solid rgba(16, 185, 129, 0.4)",
-                  color: "#10B981",
+                  borderRadius: "8px",
+                  backgroundColor: "#222220",
+                  border: "1px solid #2A2A28",
+                  color: "#F59E0B",
                   fontSize: "18px",
                   fontWeight: 700,
                 }}
@@ -88,11 +87,11 @@ export default function OpenGraphImage() {
                   display: "flex",
                   fontSize: "22px",
                   fontWeight: 600,
-                  color: "#FAFAFA",
+                  color: "#EDEDEC",
                 }}
               >
                 <span>ashish</span>
-                <span style={{ color: "#10B981" }}>.dev</span>
+                <span style={{ color: "#F59E0B" }}>.dev</span>
               </div>
             </div>
 
@@ -103,9 +102,9 @@ export default function OpenGraphImage() {
                 gap: "10px",
                 padding: "8px 16px",
                 borderRadius: "9999px",
-                backgroundColor: "rgba(6, 182, 212, 0.1)",
-                border: "1px solid rgba(6, 182, 212, 0.35)",
-                color: "#67E8F9",
+                backgroundColor: "#222220",
+                border: "1px solid #2A2A28",
+                color: "#9C9B95",
                 fontSize: "16px",
                 fontWeight: 500,
               }}
@@ -115,10 +114,10 @@ export default function OpenGraphImage() {
                   width: "8px",
                   height: "8px",
                   borderRadius: "9999px",
-                  backgroundColor: "#10B981",
+                  backgroundColor: "#F59E0B",
                 }}
               />
-              <span>AI-Native System Design Portfolio</span>
+              <span>New Delhi, India • IST</span>
             </div>
           </div>
 
@@ -133,11 +132,11 @@ export default function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                fontSize: "22px",
+                fontSize: "20px",
                 fontWeight: 600,
-                letterSpacing: "0.08em",
+                letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                color: "#10B981",
+                color: "#F59E0B",
               }}
             >
               {personal.role}
@@ -146,11 +145,11 @@ export default function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                fontSize: "72px",
+                fontSize: "68px",
                 fontWeight: 700,
                 letterSpacing: "-0.03em",
                 lineHeight: 1.05,
-                color: "#FAFAFA",
+                color: "#EDEDEC",
               }}
             >
               {personal.name}
@@ -161,12 +160,12 @@ export default function OpenGraphImage() {
                 display: "flex",
                 fontSize: "24px",
                 lineHeight: 1.4,
-                color: "#A1A1AA",
+                color: "#9C9B95",
                 maxWidth: "920px",
               }}
             >
-              B.Tech CSE &apos;26 (BVCOE New Delhi) • Architecting real-time
-              full-stack systems, decoupled n8n workflows &amp; Gemini AI pipelines.
+              B.Tech CSE (May 2026, BVCOE New Delhi) • DRDO SSPL Intern •
+              Full-stack web apps &amp; practical AI tools.
             </div>
           </div>
 
@@ -178,7 +177,7 @@ export default function OpenGraphImage() {
               justifyContent: "space-between",
               width: "100%",
               paddingTop: "24px",
-              borderTop: "1px solid #27272A",
+              borderTop: "1px solid #2A2A28",
             }}
           >
             <div
@@ -194,18 +193,14 @@ export default function OpenGraphImage() {
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "8px",
                     padding: "8px 16px",
-                    borderRadius: "10px",
-                    backgroundColor:
-                      idx === 0
-                        ? "rgba(16, 185, 129, 0.14)"
-                        : "rgba(255, 255, 255, 0.04)",
+                    borderRadius: "8px",
+                    backgroundColor: idx === 0 ? "rgba(245, 158, 11, 0.14)" : "#222220",
                     border:
                       idx === 0
-                        ? "1px solid rgba(16, 185, 129, 0.4)"
-                        : "1px solid #27272A",
-                    color: idx === 0 ? "#6EE7B7" : "#E4E4E7",
+                        ? "1px solid rgba(245, 158, 11, 0.4)"
+                        : "1px solid #2A2A28",
+                    color: idx === 0 ? "#F59E0B" : "#EDEDEC",
                     fontSize: "18px",
                     fontWeight: 500,
                   }}
@@ -219,7 +214,7 @@ export default function OpenGraphImage() {
               style={{
                 display: "flex",
                 fontSize: "17px",
-                color: "#06B6D4",
+                color: "#F59E0B",
               }}
             >
               github.com/ashish-ak05

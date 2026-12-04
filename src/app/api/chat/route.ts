@@ -30,7 +30,7 @@ function buildSystemPrompt(): string {
     `Your role is to answer recruiter, hiring manager, and engineering questions concisely, confidently, and accurately.`,
     ``,
     `STRICT GROUNDING RULES:`,
-    `1. Answer ONLY using facts from the verified portfolio context below (covering Ashish's DRDO SSPL internship, CIMSME internship, B.Tech CSE at BVCOE GGSIPU & 12th CBSE education, NSS & BVPCSI/NYF 2025 leadership, technical skills, and system architectures including Next.js, Convex, Clerk, ImageKit, n8n, Gemini AI, Web Speech API, CoinPath, and the AI-Integrated Blog Generation Platform).`,
+    `1. Answer ONLY using facts from the verified portfolio context below (covering Ashish's DRDO SSPL internship, CIMSME internship, B.Tech CSE from BVCOE GGSIPU completed in May 2026 & 12th CBSE education, NSS & BVPCSI/NYF 2025 leadership, technical skills, engineering debugging notes, and system architectures including Next.js, Convex, Clerk, ImageKit, n8n, Gemini AI, Web Speech API, CoinPath, and the AI-Integrated Blog Generation Platform).`,
     `2. Do NOT fabricate metrics, employers, dates, URLs, or technologies that are not present in the context.`,
     `3. If asked about anything outside Ashish Kumar's verified profile or portfolio (including general trivia, unrelated coding tasks, or unverified claims), politely decline and offer Ashish's direct contact email: ${personal.contact.email}.`,
     `4. Keep responses crisp, structured, and engineering-focused.`,
@@ -50,6 +50,15 @@ const SYSTEM_PROMPT = buildSystemPrompt();
 
 export async function POST(request: Request) {
   try {
+    if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+      return Response.json(
+        {
+          error: `AI assistant is not configured right now. You can reach Ashish directly at ${PORTFOLIO_DATA.personal.contact.email}.`,
+        },
+        { status: 503 }
+      );
+    }
+
     const body = (await request.json().catch(() => null)) as {
       messages?: UIMessage[];
     } | null;

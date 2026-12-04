@@ -3,6 +3,7 @@ import { Geist, JetBrains_Mono } from "next/font/google";
 import { EngineeringBackground } from "@/components/portfolio/EngineeringBackground";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,22 +16,10 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-function resolveMetadataBase(): URL {
-  const rawUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : undefined) ??
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
-    "http://localhost:3000";
-
-  return new URL(rawUrl);
-}
-
 const fullTitle = `${PORTFOLIO_DATA.personal.name} — ${PORTFOLIO_DATA.personal.role}`;
 
 export const metadata: Metadata = {
-  metadataBase: resolveMetadataBase(),
+  metadataBase: new URL(getSiteUrl()),
   title: fullTitle,
   description: PORTFOLIO_DATA.personal.tagline,
   keywords: [

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   BookOpenCheck,
   Check,
@@ -8,13 +9,16 @@ import {
   Database,
   ExternalLink,
   GitBranch,
+  Globe,
+  Monitor,
+  MessageSquare,
   Scale,
   Server,
-  Sparkles,
   Terminal,
 } from "lucide-react";
 import { PORTFOLIO_DATA, type FeaturedSystem, type SystemEndpoint } from "@/data/portfolio";
 import { SystemDiagram } from "@/components/SystemDiagram";
+import { EditorialSectionHeader } from "@/components/portfolio/EditorialSectionHeader";
 import { GithubIcon } from "@/components/portfolio/SocialIcons";
 import { MotionSection } from "@/components/portfolio/MotionSection";
 import { useAskAI } from "@/components/portfolio/PortfolioShell";
@@ -40,14 +44,14 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const METHOD_BADGE_STYLES: Record<SystemEndpoint["method"], string> = {
-  GET: "border-cyan-500/35 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-  POST: "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  PUT: "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  PATCH: "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  DELETE: "border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300",
-  WEBHOOK: "border-emerald-500/40 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200",
-  QUERY: "border-cyan-500/40 bg-cyan-500/15 text-cyan-800 dark:text-cyan-200",
-  MUTATION: "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  GET: "border-border bg-muted text-foreground",
+  POST: "border-primary/40 bg-primary/10 text-primary",
+  PUT: "border-primary/40 bg-primary/10 text-primary",
+  PATCH: "border-primary/40 bg-primary/10 text-primary",
+  DELETE: "border-destructive/40 bg-destructive/10 text-destructive",
+  WEBHOOK: "border-primary/40 bg-primary/10 text-primary",
+  QUERY: "border-border bg-muted text-foreground",
+  MUTATION: "border-primary/40 bg-primary/10 text-primary",
 };
 
 interface ProjectArchitectureCardProps {
@@ -58,6 +62,7 @@ interface ProjectArchitectureCardProps {
 function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps) {
   const [copiedSchemaId, setCopiedSchemaId] = useState<string | null>(null);
   const [caseStudyOpen, setCaseStudyOpen] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const { openAskAI } = useAskAI();
 
   async function handleCopySchema(id: string, code: string) {
@@ -75,25 +80,25 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
   return (
     <Card
       id={system.anchorId}
-      className="scroll-mt-24 border border-border bg-card/80 backdrop-blur-md ring-0 transition-colors hover:border-emerald-500/35"
+      className="scroll-mt-24 border border-border bg-card ring-0 transition-colors hover:border-primary/40"
     >
       <CardHeader className="border-b border-border pb-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+              <span className="font-mono text-xs text-primary">
                 {`SYS_0${index + 1}`}
               </span>
               <Badge
                 variant="outline"
-                className="border-emerald-500/35 bg-emerald-500/10 font-mono text-[11px] text-emerald-700 dark:text-emerald-300"
+                className="border-primary/35 bg-primary/10 font-mono text-[11px] text-primary"
               >
                 {system.classification}
               </Badge>
             </div>
 
             <CardTitle className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-              {system.title}
+              <h3>{system.title}</h3>
             </CardTitle>
             <CardDescription className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
               {system.tagline}
@@ -108,23 +113,54 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
               className="border-border bg-background font-mono text-xs text-foreground hover:bg-muted"
               render={
                 <a
-                  href={system.githubUrl}
+                  href={system.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 />
               }
             >
               <GithubIcon className="size-3.5" />
-              GitHub Source
+              GitHub Repo
               <ExternalLink className="size-3 text-muted-foreground" />
             </Button>
+
+            {system.liveUrl ? (
+              <Button
+                nativeButton={false}
+                variant="outline"
+                size="sm"
+                className="border-primary/40 bg-primary/10 font-mono text-xs text-primary hover:bg-primary/15"
+                render={
+                  <a
+                    href={system.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+              >
+                <Globe className="size-3.5" />
+                Live Demo
+                <ExternalLink className="size-3" />
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setCaseStudyOpen(true)}
+                className="border-border bg-background font-mono text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <Globe className="size-3.5 text-primary" />
+                Live Demo / Walkthrough
+              </Button>
+            )}
 
             <Dialog open={caseStudyOpen} onOpenChange={setCaseStudyOpen}>
               <DialogTrigger
                 render={
                   <Button
                     size="sm"
-                    className="bg-emerald-600 font-mono text-xs font-medium text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                    className="bg-primary font-mono text-xs font-medium text-primary-foreground hover:bg-primary/90"
                   />
                 }
               >
@@ -134,7 +170,7 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
 
               <DialogContent className="border-border bg-card text-foreground sm:max-w-xl">
                 <DialogHeader>
-                  <div className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  <div className="font-mono text-xs text-primary">
                     {`CASE_STUDY // ${system.classification}`}
                   </div>
                   <DialogTitle className="text-lg text-foreground">
@@ -157,11 +193,9 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                         </div>
                         <div
                           className={`mt-1 font-mono text-xs font-medium ${
-                            metric.accent === "emerald"
-                              ? "text-emerald-600 dark:text-emerald-400"
-                              : metric.accent === "cyan"
-                                ? "text-cyan-600 dark:text-cyan-400"
-                                : "text-foreground"
+                            metric.accent === "emerald" || metric.accent === "cyan"
+                              ? "text-primary"
+                              : "text-foreground"
                           }`}
                         >
                           {metric.value}
@@ -171,18 +205,26 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                   </div>
 
                   <div className="rounded-lg border border-border bg-muted/40 p-3.5">
-                    <div className="mb-2 font-mono text-[11px] text-cyan-600 uppercase dark:text-cyan-400">
-                      Key Engineering Outcomes
+                    <div className="mb-2 font-mono text-[11px] text-primary uppercase">
+                      User-Facing Capabilities
                     </div>
                     <ul className="space-y-1.5 text-xs leading-relaxed text-foreground/85">
                       {system.pipelineHighlights.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-emerald-500" />
+                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
+
+                  {!system.liveUrl && (
+                    <p className="rounded-md border border-border bg-muted/30 px-3 py-2 font-mono text-[11px] text-muted-foreground">
+                      Source code and schema details are linked via GitHub; live
+                      hosted demo URL can be attached in{" "}
+                      <span className="text-foreground">src/data/portfolio.ts</span>.
+                    </p>
+                  )}
                 </div>
 
                 <DialogFooter className="border-border bg-muted/40">
@@ -193,18 +235,18 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                     className="border-border bg-card text-foreground hover:bg-muted"
                     render={
                       <a
-                        href={system.githubUrl}
+                        href={system.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                       />
                     }
                   >
                     <GithubIcon className="size-3.5" />
-                    View GitHub
+                    GitHub Repo
                   </Button>
                   <Button
                     size="sm"
-                    className="bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-500 dark:text-zinc-950 dark:hover:bg-cyan-400"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90"
                     onClick={() => {
                       setCaseStudyOpen(false);
                       openAskAI(
@@ -212,7 +254,7 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                       );
                     }}
                   >
-                    <Sparkles className="size-3.5" />
+                    <MessageSquare className="size-3.5" />
                     Ask Ashish&apos;s AI
                   </Button>
                 </DialogFooter>
@@ -226,7 +268,7 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
             <Badge
               key={tech}
               variant="secondary"
-              className="border border-border bg-muted/60 font-mono text-[11px] text-foreground/90"
+              className="border border-border bg-muted/60 font-mono text-[11px] text-foreground"
             >
               {tech}
             </Badge>
@@ -234,26 +276,97 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
         </div>
       </CardHeader>
 
-      <CardContent className="pt-5">
+      <CardContent className="space-y-6 pt-5">
+        {/* 10-Second Product Preview + Summary Strip */}
+        <div className="grid gap-6 rounded-xl border border-border bg-muted/20 p-4 sm:p-5 lg:grid-cols-12 lg:items-center">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-muted/50">
+              {system.imageUrl && !imageError ? (
+                <Image
+                  src={system.imageUrl}
+                  alt={`${system.title} preview screenshot`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  onError={() => setImageError(true)}
+                  className="object-cover object-top"
+                />
+              ) : (
+                <div className="flex size-full flex-col justify-between p-4">
+                  <div className="flex items-center justify-between border-b border-border pb-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-primary uppercase">
+                      <Monitor className="size-3.5" />
+                      Product Preview
+                    </span>
+                    <span className="font-mono text-[10px] text-muted-foreground">
+                      16:10
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5 py-2">
+                    <div className="text-sm font-semibold text-foreground">
+                      {system.title}
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {system.stack.slice(0, 4).map((item) => (
+                        <span
+                          key={item}
+                          className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="font-mono text-[10px] text-muted-foreground">
+                    Screenshot slot:{" "}
+                    <span className="text-foreground">
+                      {system.imageUrl || "/projects/preview.png"}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="min-w-0 space-y-3 lg:col-span-7">
+            <div className="font-mono text-[11px] tracking-wider text-primary uppercase">
+              10-Second Summary
+            </div>
+            <p className="text-sm leading-relaxed text-foreground/90">
+              {system.summary}
+            </p>
+            <ul className="space-y-1.5 pt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              {system.pipelineHighlights.map((highlight) => (
+                <li key={highlight} className="flex items-start gap-2.5">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Interactive Technical Tabs */}
         <Tabs defaultValue="architecture" className="w-full gap-5">
           <TabsList className="grid h-auto w-full grid-cols-1 gap-1 rounded-lg border border-border bg-muted/50 p-1 sm:inline-flex sm:w-fit sm:grid-cols-none">
             <TabsTrigger
               value="architecture"
-              className="gap-1.5 px-3 py-1.5 font-mono text-xs data-active:bg-emerald-500/15 data-active:text-emerald-700 dark:data-active:text-emerald-300"
+              className="gap-1.5 px-3 py-1.5 font-mono text-xs data-active:bg-background data-active:text-primary"
             >
               <GitBranch className="size-3.5" />
               Architecture Flow
             </TabsTrigger>
             <TabsTrigger
               value="tradeoffs"
-              className="gap-1.5 px-3 py-1.5 font-mono text-xs data-active:bg-cyan-500/15 data-active:text-cyan-700 dark:data-active:text-cyan-300"
+              className="gap-1.5 px-3 py-1.5 font-mono text-xs data-active:bg-background data-active:text-primary"
             >
               <Scale className="size-3.5" />
               Trade-offs &amp; Decisions
             </TabsTrigger>
             <TabsTrigger
               value="schema"
-              className="gap-1.5 px-3 py-1.5 font-mono text-xs data-active:bg-emerald-500/15 data-active:text-emerald-700 dark:data-active:text-emerald-300"
+              className="gap-1.5 px-3 py-1.5 font-mono text-xs data-active:bg-background data-active:text-primary"
             >
               <Database className="size-3.5" />
               Schema &amp; Contracts
@@ -261,7 +374,7 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
           </TabsList>
 
           {/* Tab 1: Architecture Flow */}
-          <TabsContent value="architecture" className="space-y-5">
+          <TabsContent value="architecture" className="min-w-0 space-y-5">
             <SystemDiagram system={system} />
 
             <div className="space-y-2.5">
@@ -274,7 +387,7 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                     key={step.step}
                     className="rounded-xl border border-border bg-muted/35 p-4"
                   >
-                    <div className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                    <div className="font-mono text-xs text-primary">
                       {`STAGE_${step.step}`}
                     </div>
                     <h4 className="mt-1.5 text-sm font-medium text-foreground">
@@ -290,18 +403,18 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
           </TabsContent>
 
           {/* Tab 2: Trade-offs & Decisions */}
-          <TabsContent value="tradeoffs" className="space-y-3.5">
+          <TabsContent value="tradeoffs" className="min-w-0 space-y-3.5">
             {system.tradeoffs.map((item) => (
               <div
                 key={item.topic}
                 className="rounded-xl border border-border bg-muted/25 p-4 sm:p-5"
               >
-                <div className="font-mono text-xs text-cyan-600 uppercase dark:text-cyan-400">
+                <div className="font-mono text-xs text-primary uppercase">
                   {item.topic}
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/[0.08] p-3.5">
-                    <div className="font-mono text-[10px] text-emerald-700 uppercase dark:text-emerald-400">
+                  <div className="rounded-lg border border-primary/35 bg-primary/[0.06] p-3.5">
+                    <div className="font-mono text-[10px] text-primary uppercase">
                       Chosen Architecture
                     </div>
                     <div className="mt-1 text-sm font-medium text-foreground">
@@ -325,13 +438,13 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
           </TabsContent>
 
           {/* Tab 3: Schema & Contracts */}
-          <TabsContent value="schema" className="space-y-5">
+          <TabsContent value="schema" className="min-w-0 space-y-5">
             {system.schemas.map((schema) => (
               <div
                 key={schema.id}
-                className="overflow-hidden rounded-xl border border-border bg-zinc-950 text-zinc-100"
+                className="overflow-hidden rounded-xl border border-border bg-[#181817] text-[#EDEDEC]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900 px-4 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2A28] bg-[#111110] px-4 py-2.5">
                   <div className="flex items-center gap-3">
                     <div className="hidden items-center gap-1.5 sm:flex">
                       <span className="size-2.5 rounded-full bg-zinc-700" />
@@ -339,7 +452,7 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                       <span className="size-2.5 rounded-full bg-zinc-700" />
                     </div>
                     <div>
-                      <div className="flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-400">
+                      <div className="flex items-center gap-1.5 font-mono text-xs font-medium text-amber-400">
                         <Terminal className="size-3.5" />
                         {schema.filename}
                       </div>
@@ -353,11 +466,11 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                     variant="outline"
                     size="xs"
                     onClick={() => handleCopySchema(schema.id, schema.code)}
-                    className="border-zinc-700 bg-zinc-950 font-mono text-[11px] text-zinc-200 hover:border-emerald-500/40 hover:bg-zinc-900"
+                    className="border-[#2A2A28] bg-[#181817] font-mono text-[11px] text-[#EDEDEC] hover:border-amber-500/40 hover:bg-[#222220]"
                   >
                     {copiedSchemaId === schema.id ? (
                       <>
-                        <Check className="size-3 text-emerald-400" />
+                        <Check className="size-3 text-amber-400" />
                         Copied
                       </>
                     ) : (
@@ -369,12 +482,12 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
                   </Button>
                 </div>
 
-                <p className="border-b border-zinc-800/80 bg-zinc-950 px-4 py-2 text-xs text-zinc-400">
+                <p className="border-b border-[#2A2A28] bg-[#141413] px-4 py-2 text-xs text-zinc-400">
                   {schema.description}
                 </p>
 
                 <ScrollArea className="h-[340px] w-full">
-                  <pre className="p-4 font-mono text-xs leading-relaxed text-zinc-200">
+                  <pre className="p-4 font-mono text-xs leading-relaxed text-[#EDEDEC]">
                     <code>{schema.code}</code>
                   </pre>
                 </ScrollArea>
@@ -383,7 +496,7 @@ function ProjectArchitectureCard({ system, index }: ProjectArchitectureCardProps
 
             {system.endpoints.length > 0 && (
               <div className="overflow-hidden rounded-xl border border-border bg-card">
-                <div className="flex items-center gap-2 border-b border-border bg-muted/50 px-4 py-2.5 font-mono text-xs text-cyan-600 dark:text-cyan-400">
+                <div className="flex items-center gap-2 border-b border-border bg-muted/50 px-4 py-2.5 font-mono text-xs text-primary">
                   <Server className="size-3.5" />
                   <span>KEY_ENDPOINTS_AND_CONTRACTS</span>
                 </div>
@@ -429,23 +542,14 @@ export function ArchitectureShowcase() {
   return (
     <MotionSection
       id="systems"
-      className="border-b border-border py-16 sm:py-20"
+      className="scroll-mt-24 border-b border-border py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs tracking-widest text-cyan-600 uppercase dark:text-cyan-400">
-              {"02 // Featured Systems & Architecture"}
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              Featured Systems &amp; Architecture
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-muted-foreground">
-            Interactive architecture flows, engineering trade-offs, and database
-            contracts across my three flagship full-stack and AI systems.
-          </p>
-        </div>
+        <EditorialSectionHeader
+          indexLabel="02 / Systems & Architecture"
+          title="Featured Systems & Architecture"
+          description="What each application does for users, how it is wired, and the database schemas behind it."
+        />
 
         <div className="space-y-8">
           {featuredSystems.map((system, index) => (

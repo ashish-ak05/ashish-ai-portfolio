@@ -1,70 +1,92 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useSyncExternalStore } from "react";
 import {
   ArrowDownRight,
-  Cpu,
+  Clock,
   Download,
+  ExternalLink,
   MapPin,
-  Sparkles,
+  MessageSquare,
 } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAskAI } from "./PortfolioShell";
+import { GithubIcon, LinkedinIcon } from "./SocialIcons";
+
+function subscribeClock(onStoreChange: () => void) {
+  const interval = setInterval(onStoreChange, 30_000);
+  return () => clearInterval(interval);
+}
+
+function getFormattedIstTime(): string {
+  // Minute-precision snapshot avoids rapid re-renders while staying live
+  const now = new Date();
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now);
+}
+
+function getServerSnapshot(): string {
+  return "";
+}
 
 export function HeroSection() {
-  const prefersReducedMotion = useReducedMotion();
   const { openAskAI } = useAskAI();
   const { personal, experience, featuredSystems } = PORTFOLIO_DATA;
   const primaryEdu = personal.education[0];
   const latestExp = experience[0];
 
-  const containerProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
-      };
+  const istTime = useSyncExternalStore(
+    subscribeClock,
+    getFormattedIstTime,
+    getServerSnapshot
+  );
 
   return (
     <section
       id="hero"
-      className="relative overflow-hidden border-b border-border pt-14 pb-16 sm:pt-20 sm:pb-24"
+      className="relative scroll-mt-24 border-b border-border pt-14 pb-16 sm:pt-20 sm:pb-24"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
-        <motion.div className="space-y-6 lg:col-span-7" {...containerProps}>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Badge
-              variant="outline"
-              className="border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-700 dark:text-emerald-300"
-            >
-              <span className="status-dot-emerald mr-1.5 inline-block size-1.5 rounded-full" />
-              {personal.name} • {personal.role}
-            </Badge>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-              <MapPin className="size-3.5 text-cyan-600 dark:text-cyan-400" />
-              {personal.location}
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
+        <div className="min-w-0 space-y-6 lg:col-span-7">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-foreground">
+              <MapPin className="size-3.5 text-primary" />
+              New Delhi, India • {istTime ? `${istTime} IST` : "IST"}
+            </span>
+            <span className="hidden text-border sm:inline">/</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="size-3.5 text-primary" />
+              Currently building / revising:{" "}
+              <span className="font-medium text-foreground">
+                {personal.currentFocus}
+              </span>
             </span>
           </div>
 
           <div className="space-y-4">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-              Building Scalable Full-Stack Systems &amp; AI Workflows
+            <p className="font-mono text-xs font-medium tracking-wider text-primary uppercase">
+              {personal.role}
+            </p>
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-5xl lg:leading-[1.1]">
+              Ashish Kumar — Software Engineer building full-stack products &amp;
+              practical AI systems.
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Former Web Development Intern at{" "}
+              I completed my B.Tech in Computer Science Engineering from{" "}
+              <span className="font-medium text-foreground">
+                Bharati Vidyapeeth&apos;s College of Engineering, New Delhi
+              </span>{" "}
+              in May 2026 and recently interned at{" "}
               <span className="font-medium text-foreground">
                 Solid State Physics Laboratory (DRDO)
-              </span>{" "}
-              and B.Tech CSE (&apos;26) engineer at{" "}
-              <span className="font-medium text-foreground">
-                BVCOE New Delhi (GGSIPU)
-              </span>{" "}
-              — designing reactive Next.js + Convex backends, decoupled n8n
-              &amp; Gemini AI orchestration pipelines, and resilient MERN
-              ledgers.
+              </span>
+              . I enjoy building full-stack web software, database-backed APIs,
+              and reliable AI tools.
             </p>
           </div>
 
@@ -72,7 +94,7 @@ export function HeroSection() {
             <Button
               nativeButton={false}
               size="lg"
-              className="bg-emerald-600 px-4 font-medium text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+              className="bg-primary px-4 font-medium text-primary-foreground hover:bg-primary/90"
               render={<a href="#systems" />}
             >
               Explore System Architecture
@@ -83,9 +105,9 @@ export function HeroSection() {
               variant="outline"
               size="lg"
               onClick={() => openAskAI()}
-              className="border-cyan-500/40 bg-cyan-500/10 px-4 font-medium text-cyan-800 hover:bg-cyan-500/20 dark:text-cyan-200 dark:hover:text-cyan-100"
+              className="border-border bg-card px-4 font-medium text-foreground hover:border-primary/50 hover:bg-muted"
             >
-              <Sparkles className="size-4 text-cyan-600 dark:text-cyan-400" />
+              <MessageSquare className="size-4 text-primary" />
               Ask Ashish&apos;s AI
             </Button>
 
@@ -101,37 +123,53 @@ export function HeroSection() {
                 />
               }
             >
-              <Download className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <Download className="size-4 text-primary" />
               Download Resume
             </Button>
           </div>
-        </motion.div>
 
-        <motion.aside
-          className="lg:col-span-5"
-          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
-          animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={
-            prefersReducedMotion
-              ? undefined
-              : { duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }
-          }
-        >
-          <div className="rounded-xl border border-border bg-card/80 p-5 shadow-lg shadow-black/5 backdrop-blur-md transition-colors hover:border-emerald-500/40 dark:shadow-emerald-950/20">
+          <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs text-muted-foreground">
+            <a
+              href={personal.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <GithubIcon className="size-3.5" />
+              github.com/ashish-ak05
+              <ExternalLink className="size-3 text-muted-foreground" />
+            </a>
+            <span className="text-border">/</span>
+            <a
+              href={personal.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <LinkedinIcon className="size-3.5 text-primary" />
+              linkedin.com/in/ashish-ak05/
+              <ExternalLink className="size-3 text-muted-foreground" />
+            </a>
+          </div>
+        </div>
+
+        <aside className="min-w-0 lg:col-span-5">
+          <div className="rounded-xl border border-border bg-card p-5">
             <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-                <Cpu className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>profile.telemetry.ts</span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] text-cyan-700 ring-1 ring-cyan-500/30 dark:text-cyan-300">
-                <span className="status-dot-cyan inline-block size-1.5 rounded-full" />
-                RAG-Grounded
+              <span className="font-mono text-xs text-muted-foreground">
+                status // current_snapshot
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-primary">
+                <span className="inline-block size-1.5 rounded-full bg-primary" />
+                {personal.availability}
               </span>
             </div>
 
-            <div className="space-y-3.5 font-mono text-xs">
+            <div className="space-y-3 font-mono text-xs">
               <div className="rounded-lg border border-border bg-muted/40 p-3">
-                <div className="text-[11px] text-muted-foreground">LATEST_INTERNSHIP</div>
+                <div className="text-[10px] tracking-wider text-muted-foreground uppercase">
+                  Recent Internship
+                </div>
                 <div className="mt-1 text-sm font-medium text-foreground">
                   {latestExp.shortName} — {latestExp.role}
                 </div>
@@ -141,7 +179,9 @@ export function HeroSection() {
               </div>
 
               <div className="rounded-lg border border-border bg-muted/40 p-3">
-                <div className="text-[11px] text-muted-foreground">ACADEMIC_TRACK</div>
+                <div className="text-[10px] tracking-wider text-muted-foreground uppercase">
+                  Education
+                </div>
                 <div className="mt-1 text-sm font-medium text-foreground">
                   {primaryEdu.degree}
                 </div>
@@ -153,25 +193,31 @@ export function HeroSection() {
 
               <div className="grid grid-cols-3 gap-2.5 pt-1">
                 <div className="rounded-lg border border-border bg-muted/40 p-2.5">
-                  <div className="text-lg font-semibold text-emerald-600 dark:text-emerald-400">
+                  <div className="text-lg font-semibold text-primary">
                     {featuredSystems.length}
                   </div>
-                  <div className="text-[10px] text-muted-foreground">Flagship Systems</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    Systems Built
+                  </div>
                 </div>
                 <div className="rounded-lg border border-border bg-muted/40 p-2.5">
-                  <div className="text-lg font-semibold text-cyan-600 dark:text-cyan-400">
+                  <div className="text-lg font-semibold text-foreground">
                     200+
                   </div>
-                  <div className="text-[10px] text-muted-foreground">NSS Volunteers Led</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    NSS Volunteers
+                  </div>
                 </div>
                 <div className="rounded-lg border border-border bg-muted/40 p-2.5">
                   <div className="text-lg font-semibold text-foreground">2</div>
-                  <div className="text-[10px] text-muted-foreground">Eng. Internships</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    Internships
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </motion.aside>
+        </aside>
       </div>
     </section>
   );

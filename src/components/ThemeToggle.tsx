@@ -19,10 +19,10 @@ export function ThemeToggle() {
       onClick={handleToggle}
       aria-label="Toggle light and dark theme"
       title="Toggle light / dark theme"
-      className="border border-border/80 bg-card/70 text-muted-foreground hover:bg-muted hover:text-foreground"
+      className="border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
     >
-      <Sun className="hidden size-4 text-emerald-500 dark:block" />
-      <Moon className="block size-4 text-zinc-700 dark:hidden" />
+      <Sun className="hidden size-4 text-amber-500 dark:block" />
+      <Moon className="block size-4 text-foreground dark:hidden" />
     </Button>
   );
 }

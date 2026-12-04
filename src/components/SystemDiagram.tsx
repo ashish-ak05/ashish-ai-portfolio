@@ -21,33 +21,28 @@ const LAYER_META: Record<
 > = {
   client: {
     label: "CLIENT",
-    dotClass: "bg-cyan-500",
-    badgeClass:
-      "border-cyan-500/35 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+    dotClass: "bg-primary",
+    badgeClass: "border-border bg-muted text-foreground",
   },
   edge: {
     label: "AUTH / EDGE",
-    dotClass: "bg-zinc-500 dark:bg-zinc-300",
-    badgeClass:
-      "border-border bg-muted text-foreground/80",
+    dotClass: "bg-muted-foreground",
+    badgeClass: "border-border bg-muted text-muted-foreground",
   },
   orchestration: {
-    label: "ORCHESTRATION",
-    dotClass: "bg-emerald-500",
-    badgeClass:
-      "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    label: "WORKFLOW",
+    dotClass: "bg-primary",
+    badgeClass: "border-primary/35 bg-primary/10 text-primary",
   },
   ai: {
     label: "LLM ENGINE",
-    dotClass: "bg-cyan-500 dark:bg-cyan-400",
-    badgeClass:
-      "border-cyan-500/35 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200",
+    dotClass: "bg-primary",
+    badgeClass: "border-primary/35 bg-primary/10 text-primary",
   },
   data: {
     label: "DATA LAYER",
-    dotClass: "bg-emerald-500 dark:bg-emerald-400",
-    badgeClass:
-      "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    dotClass: "bg-foreground",
+    badgeClass: "border-border bg-muted text-foreground",
   },
 };
 
@@ -56,7 +51,7 @@ interface ConnectorArrowProps {
   orientation: "horizontal" | "vertical";
   state: "idle" | "outgoing" | "incoming";
   protocol?: string;
-  latency?: string;
+  transportTag?: string;
   reducedMotion: boolean;
 }
 
@@ -65,18 +60,11 @@ function ConnectorArrow({
   orientation,
   state,
   protocol,
-  latency,
+  transportTag,
   reducedMotion,
 }: ConnectorArrowProps) {
-  const strokeColor =
-    state === "outgoing"
-      ? "#10B981"
-      : state === "incoming"
-        ? "#06B6D4"
-        : "#71717A";
-
+  const strokeColor = state === "idle" ? "#78716C" : "#D97706";
   const isHighlighted = state !== "idle";
-  const pulseColor = state === "incoming" ? "#06B6D4" : "#10B981";
 
   if (orientation === "horizontal") {
     return (
@@ -84,13 +72,11 @@ function ConnectorArrow({
         {protocol && (
           <span
             className={`max-w-full truncate rounded border px-1.5 py-0.5 font-mono text-[9px] transition-colors ${
-              state === "outgoing"
-                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
-                : state === "incoming"
-                  ? "border-cyan-500/50 bg-cyan-500/15 text-cyan-800 dark:text-cyan-200"
-                  : "border-border bg-card text-muted-foreground"
+              isHighlighted
+                ? "border-primary/50 bg-primary/10 text-primary"
+                : "border-border bg-card text-muted-foreground"
             }`}
-            title={latency ? `${protocol} (${latency})` : protocol}
+            title={transportTag ? `${protocol} (${transportTag})` : protocol}
           >
             {protocol}
           </span>
@@ -120,24 +106,23 @@ function ConnectorArrow({
             x2="62"
             y2="10"
             stroke="var(--border)"
-            strokeWidth="1.75"
+            strokeWidth="1.5"
           />
 
-          {!reducedMotion ? (
+          {!reducedMotion && isHighlighted ? (
             <motion.line
               x1="2"
               y1="10"
               x2="62"
               y2="10"
-              stroke={isHighlighted ? pulseColor : "#10B981"}
-              strokeOpacity={isHighlighted ? 0.95 : 0.45}
-              strokeWidth={isHighlighted ? 2.25 : 1.5}
+              stroke="var(--primary)"
+              strokeWidth="2"
               strokeDasharray="5 5"
               markerEnd={`url(#${markerId})`}
               animate={{ strokeDashoffset: [20, 0] }}
               transition={{
                 repeat: Infinity,
-                duration: isHighlighted ? 0.9 : 2.1,
+                duration: 1.1,
                 ease: "linear",
               }}
             />
@@ -147,15 +132,18 @@ function ConnectorArrow({
               y1="10"
               x2="62"
               y2="10"
-              stroke={isHighlighted ? pulseColor : "#71717A"}
-              strokeWidth={isHighlighted ? 2.25 : 1.5}
+              stroke={isHighlighted ? "var(--primary)" : "var(--muted-foreground)"}
+              strokeOpacity={isHighlighted ? 1 : 0.45}
+              strokeWidth={isHighlighted ? 2 : 1.5}
               markerEnd={`url(#${markerId})`}
             />
           )}
         </svg>
 
-        {latency && (
-          <span className="font-mono text-[9px] text-muted-foreground">{latency}</span>
+        {transportTag && (
+          <span className="font-mono text-[9px] text-muted-foreground">
+            {transportTag}
+          </span>
         )}
       </div>
     );
@@ -187,24 +175,23 @@ function ConnectorArrow({
           x2="12"
           y2="36"
           stroke="var(--border)"
-          strokeWidth="1.75"
+          strokeWidth="1.5"
         />
 
-        {!reducedMotion ? (
+        {!reducedMotion && isHighlighted ? (
           <motion.line
             x1="12"
             y1="2"
             x2="12"
             y2="36"
-            stroke={isHighlighted ? pulseColor : "#10B981"}
-            strokeOpacity={isHighlighted ? 0.95 : 0.45}
-            strokeWidth={isHighlighted ? 2.25 : 1.5}
+            stroke="var(--primary)"
+            strokeWidth="2"
             strokeDasharray="5 5"
             markerEnd={`url(#${markerId})`}
             animate={{ strokeDashoffset: [20, 0] }}
             transition={{
               repeat: Infinity,
-              duration: isHighlighted ? 0.9 : 2.1,
+              duration: 1.1,
               ease: "linear",
             }}
           />
@@ -214,31 +201,30 @@ function ConnectorArrow({
             y1="2"
             x2="12"
             y2="36"
-            stroke={isHighlighted ? pulseColor : "#71717A"}
-            strokeWidth={isHighlighted ? 2.25 : 1.5}
+            stroke={isHighlighted ? "var(--primary)" : "var(--muted-foreground)"}
+            strokeOpacity={isHighlighted ? 1 : 0.45}
+            strokeWidth={isHighlighted ? 2 : 1.5}
             markerEnd={`url(#${markerId})`}
           />
         )}
       </svg>
 
-      {(protocol || latency) && (
+      {(protocol || transportTag) && (
         <div className="flex flex-wrap items-center gap-1.5">
           {protocol && (
             <span
               className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
-                state === "outgoing"
-                  ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
-                  : state === "incoming"
-                    ? "border-cyan-500/50 bg-cyan-500/15 text-cyan-800 dark:text-cyan-200"
-                    : "border-border bg-card text-muted-foreground"
+                isHighlighted
+                  ? "border-primary/50 bg-primary/10 text-primary"
+                  : "border-border bg-card text-muted-foreground"
               }`}
             >
               {protocol}
             </span>
           )}
-          {latency && (
+          {transportTag && (
             <span className="font-mono text-[10px] text-muted-foreground">
-              {latency}
+              {transportTag}
             </span>
           )}
         </div>
@@ -293,9 +279,9 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 font-mono text-xs text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center gap-2 font-mono text-xs text-primary">
             <Activity className="size-3.5" />
-            <span>{`SYSTEM_TOPOLOGY // ${system.slug}`}</span>
+            <span>{`SYSTEM_FLOW // ${system.slug}`}</span>
           </div>
           <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
             {overview}
@@ -303,13 +289,13 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-1 text-emerald-700 dark:text-emerald-300">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
-            Outgoing / Active
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/40 bg-primary/10 px-2 py-1 text-primary">
+            <span className="size-1.5 rounded-full bg-primary" />
+            Active / Outgoing
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/35 bg-cyan-500/10 px-2 py-1 text-cyan-700 dark:text-cyan-300">
-            <span className="size-1.5 rounded-full bg-cyan-500" />
-            Incoming Path
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1 text-foreground">
+            <span className="size-1.5 rounded-full bg-foreground/70" />
+            Connected Path
           </span>
         </div>
       </div>
@@ -336,22 +322,19 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
 
             return (
               <div key={node.id} className="flex min-w-0 flex-1 items-center">
-                <motion.button
+                <button
                   type="button"
                   onMouseEnter={() => setHoveredNodeId(node.id)}
                   onMouseLeave={() => setHoveredNodeId(null)}
                   onFocus={() => setHoveredNodeId(node.id)}
                   onBlur={() => setHoveredNodeId(null)}
                   onClick={() => setPinnedNodeId(node.id)}
-                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                  className={`flex h-full min-w-[162px] flex-1 flex-col justify-between rounded-xl border bg-card p-3.5 text-left transition-all outline-none ${
+                  className={`flex h-full min-w-[162px] flex-1 flex-col justify-between rounded-xl border bg-card p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                     isActive
-                      ? "border-emerald-500 shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)] ring-1 ring-emerald-500/40"
-                      : isOutgoingNeighbor
-                        ? "border-emerald-500/60"
-                        : isIncomingNeighbor
-                          ? "border-cyan-500/70 shadow-[0_0_20px_-10px_rgba(6,182,212,0.4)]"
-                          : "border-border hover:border-foreground/30"
+                      ? "border-primary ring-1 ring-primary/35"
+                      : isOutgoingNeighbor || isIncomingNeighbor
+                        ? "border-primary/50"
+                        : "border-border hover:border-foreground/30"
                   }`}
                 >
                   <div>
@@ -362,9 +345,7 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                         <span className={`size-1.5 rounded-full ${meta.dotClass}`} />
                         {meta.label}
                       </span>
-                      {isActive && (
-                        <Radio className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                      )}
+                      {isActive && <Radio className="size-3.5 text-primary" />}
                     </div>
 
                     <div className="mt-2.5 text-xs font-semibold leading-snug text-foreground">
@@ -375,21 +356,14 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                     </div>
                   </div>
 
-                  {(node.protocolBadge || node.latencyBadge) && (
+                  {node.protocolBadge && (
                     <div className="mt-3 flex flex-wrap gap-1 border-t border-border pt-2">
-                      {node.protocolBadge && (
-                        <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[9px] text-cyan-700 dark:text-cyan-300">
-                          {node.protocolBadge}
-                        </span>
-                      )}
-                      {node.latencyBadge && (
-                        <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[9px] text-emerald-700 dark:text-emerald-300">
-                          {node.latencyBadge}
-                        </span>
-                      )}
+                      <span className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-[9px] text-primary">
+                        {node.protocolBadge}
+                      </span>
                     </div>
                   )}
-                </motion.button>
+                </button>
 
                 {nextNode && (
                   <ConnectorArrow
@@ -397,7 +371,7 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                     orientation="horizontal"
                     state={connectorState}
                     protocol={directFlow?.protocol}
-                    latency={directFlow?.latency}
+                    transportTag={directFlow?.transportTag}
                     reducedMotion={prefersReducedMotion}
                   />
                 )}
@@ -430,14 +404,12 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
               <button
                 type="button"
                 onClick={() => setPinnedNodeId(node.id)}
-                className={`w-full rounded-xl border bg-card p-3.5 text-left transition-all ${
+                className={`w-full rounded-xl border bg-card p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   isActive
-                    ? "border-emerald-500 shadow-[0_0_22px_-8px_rgba(16,185,129,0.45)] ring-1 ring-emerald-500/40"
-                    : isOutgoingNeighbor
-                      ? "border-emerald-500/60"
-                      : isIncomingNeighbor
-                        ? "border-cyan-500/70"
-                        : "border-border"
+                    ? "border-primary ring-1 ring-primary/35"
+                    : isOutgoingNeighbor || isIncomingNeighbor
+                      ? "border-primary/50"
+                      : "border-border"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -447,9 +419,9 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                     <span className={`size-1.5 rounded-full ${meta.dotClass}`} />
                     {meta.label}
                   </span>
-                  {node.latencyBadge && (
-                    <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
-                      {node.latencyBadge}
+                  {node.protocolBadge && (
+                    <span className="font-mono text-[10px] text-primary">
+                      {node.protocolBadge}
                     </span>
                   )}
                 </div>
@@ -467,7 +439,7 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                   orientation="vertical"
                   state={connectorState}
                   protocol={directFlow?.protocol}
-                  latency={directFlow?.latency}
+                  transportTag={directFlow?.transportTag}
                   reducedMotion={prefersReducedMotion}
                 />
               )}
@@ -480,36 +452,26 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
       {returnOrBranchFlows.length > 0 && (
         <div className="mt-4 space-y-2 border-t border-border pt-3">
           <div className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-            Reactive / Return Data Paths
+            Live Sync / Return Paths
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             {returnOrBranchFlows.map((flow, idx) => {
               const isOut = flow.fromNodeId === activeNodeId;
               const isIn = flow.toNodeId === activeNodeId;
-              const activeStroke = isOut
-                ? "#10B981"
-                : isIn
-                  ? "#06B6D4"
-                  : "#71717A";
+              const active = isOut || isIn;
 
               return (
                 <div
                   key={`${flow.fromNodeId}-${flow.toNodeId}-${idx}`}
                   className={`flex items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2.5 transition-colors ${
-                    isOut
-                      ? "border-emerald-500/60 bg-emerald-500/[0.06]"
-                      : isIn
-                        ? "border-cyan-500/60 bg-cyan-500/[0.06]"
-                        : "border-border"
+                    active ? "border-primary/60 bg-primary/[0.04]" : "border-border"
                   }`}
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                       <span className="text-foreground">{flow.from}</span>
                       <span className="text-muted-foreground">→</span>
-                      <span className="text-cyan-700 dark:text-cyan-300">
-                        {flow.to}
-                      </span>
+                      <span className="text-primary">{flow.to}</span>
                     </div>
                     <p className="text-[11px] text-muted-foreground">
                       {flow.description}
@@ -519,45 +481,13 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                   <div className="flex shrink-0 flex-col items-end gap-1">
                     <Badge
                       variant="outline"
-                      className="border-cyan-500/40 bg-cyan-500/10 font-mono text-[10px] text-cyan-800 dark:text-cyan-200"
+                      className="border-primary/35 bg-primary/10 font-mono text-[10px] text-primary"
                     >
                       {flow.protocol}
                     </Badge>
-                    <svg
-                      viewBox="0 0 48 10"
-                      className="h-2.5 w-12"
-                      aria-hidden="true"
-                    >
-                      {!prefersReducedMotion ? (
-                        <motion.line
-                          x1="2"
-                          y1="5"
-                          x2="46"
-                          y2="5"
-                          stroke={activeStroke}
-                          strokeWidth="1.75"
-                          strokeDasharray="4 4"
-                          animate={{ strokeDashoffset: [16, 0] }}
-                          transition={{
-                            repeat: Infinity,
-                            duration: isOut || isIn ? 0.9 : 2,
-                            ease: "linear",
-                          }}
-                        />
-                      ) : (
-                        <line
-                          x1="2"
-                          y1="5"
-                          x2="46"
-                          y2="5"
-                          stroke={activeStroke}
-                          strokeWidth="1.75"
-                        />
-                      )}
-                    </svg>
-                    {flow.latency && (
+                    {flow.transportTag && (
                       <span className="font-mono text-[9px] text-muted-foreground">
-                        {flow.latency}
+                        {flow.transportTag}
                       </span>
                     )}
                   </div>
@@ -573,23 +503,15 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
         <div className="mt-4 rounded-xl border border-border bg-card p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                {`NODE_INSPECTOR // ${activeNode.label}`}
+              <span className="font-mono text-xs font-medium text-primary">
+                {`NODE_DETAILS // ${activeNode.label}`}
               </span>
               {activeNode.protocolBadge && (
                 <Badge
                   variant="outline"
-                  className="border-cyan-500/35 bg-cyan-500/10 font-mono text-[10px] text-cyan-700 dark:text-cyan-300"
+                  className="border-primary/35 bg-primary/10 font-mono text-[10px] text-primary"
                 >
                   {activeNode.protocolBadge}
-                </Badge>
-              )}
-              {activeNode.latencyBadge && (
-                <Badge
-                  variant="outline"
-                  className="border-emerald-500/35 bg-emerald-500/10 font-mono text-[10px] text-emerald-700 dark:text-emerald-300"
-                >
-                  {activeNode.latencyBadge}
                 </Badge>
               )}
             </div>
@@ -604,8 +526,8 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
 
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-border bg-muted/35 p-3">
-              <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] text-cyan-700 uppercase dark:text-cyan-400">
-                <ArrowDownLeft className="size-3.5" />
+              <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground uppercase">
+                <ArrowDownLeft className="size-3.5 text-primary" />
                 Incoming Data Paths ({incomingFlows.length})
               </div>
               {incomingFlows.length > 0 ? (
@@ -616,22 +538,21 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                       className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-foreground/85"
                     >
                       <span>From {flow.from}</span>
-                      <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] text-cyan-800 dark:text-cyan-200">
+                      <span className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground">
                         {flow.protocol}
-                        {flow.latency ? ` • ${flow.latency}` : ""}
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : (
                 <p className="font-mono text-[11px] text-muted-foreground">
-                  Entry boundary (user-initiated)
+                  User entry point
                 </p>
               )}
             </div>
 
             <div className="rounded-lg border border-border bg-muted/35 p-3">
-              <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] text-emerald-700 uppercase dark:text-emerald-400">
+              <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] text-primary uppercase">
                 <ArrowUpRight className="size-3.5" />
                 Outgoing Data Paths ({outgoingFlows.length})
               </div>
@@ -643,16 +564,15 @@ export function SystemDiagram({ system, className = "" }: SystemDiagramProps) {
                       className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-foreground/85"
                     >
                       <span>To {flow.to}</span>
-                      <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-800 dark:text-emerald-200">
+                      <span className="rounded border border-primary/35 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] text-primary">
                         {flow.protocol}
-                        {flow.latency ? ` • ${flow.latency}` : ""}
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : (
                 <p className="font-mono text-[11px] text-muted-foreground">
-                  Terminal persistence sink
+                  Database persistence
                 </p>
               )}
             </div>

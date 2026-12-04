@@ -7,8 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Bot } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AskAiDrawer } from "./AskAiDrawer";
 
@@ -31,7 +30,6 @@ export function useAskAI() {
 export function PortfolioShell({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   const openAskAI = useCallback((initialPrompt?: string) => {
     if (initialPrompt?.trim()) {
@@ -52,28 +50,20 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
     <AskAIContext.Provider value={{ isOpen, openAskAI, closeAskAI }}>
       {children}
 
-      <AnimatePresence>
-        {!isOpen && (
-          <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.96 }}
-            animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12, scale: 0.96 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6"
+      {!isOpen && (
+        <div className="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6">
+          <Button
+            type="button"
+            onClick={() => openAskAI()}
+            aria-label="Ask Ashish's AI Assistant"
+            className="h-9 rounded-full border border-border bg-card px-4 font-mono text-xs font-medium text-foreground shadow-sm transition-colors hover:border-primary/60 hover:bg-muted"
           >
-            <Button
-              type="button"
-              onClick={() => openAskAI()}
-              aria-label="Ask Ashish's AI Assistant"
-              className="h-10 rounded-full border border-emerald-500/40 bg-card/95 px-4 font-mono text-xs font-medium text-emerald-700 shadow-lg shadow-black/10 backdrop-blur-md transition-all hover:border-emerald-500/70 hover:bg-card hover:text-emerald-800 dark:text-emerald-200 dark:shadow-[0_0_28px_-8px_rgba(16,185,129,0.65)] dark:hover:text-emerald-100"
-            >
-              <span className="status-dot-emerald mr-0.5 inline-block size-1.5 rounded-full" />
-              <Bot className="size-3.5 text-cyan-600 dark:text-cyan-400" />
-              <span>Ask Ashish&apos;s AI ✨</span>
-            </Button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <span className="inline-block size-1.5 rounded-full bg-primary" />
+            <MessageSquare className="size-3.5 text-primary" />
+            <span>Ask Ashish&apos;s AI</span>
+          </Button>
+        </div>
+      )}
 
       <AskAiDrawer
         open={isOpen}
